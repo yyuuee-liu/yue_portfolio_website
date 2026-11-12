@@ -1,0 +1,1 @@
+const g=document.getElementById('glow');window.addEventListener('pointermove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
