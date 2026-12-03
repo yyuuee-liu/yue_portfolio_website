@@ -1,0 +1,197 @@
+[
+  {
+    "id": "fuxianchengzi",
+    "title": "抚弦成字",
+    "category": "交互装置 / 创意技术",
+    "status": "ready",
+    "one_liner": "以古琴减字谱为核心，将弹奏动作实时转译为文字、声音与空间视觉。",
+    "role": "独立毕业设计；交互机制、系统实现与装置设计",
+    "source": "毕设故事公众号存档.pdf（第1–9页）；毕设最终答辩.pdf",
+    "details": "基于压电传感器与摄像头采集弦位、指法和徽位信息，在 Python 中汇合并匹配本地减字图库；Kontakt 输出对应音色，Unity 呈现持续生成的视觉长卷。装置采用透明亚克力、金属结构与七弦结构。",
+    "cover": "assets/fuxianchengzi/p01_img01.png",
+    "gallery": [
+      "assets/fuxianchengzi/p03_img01.png",
+      "assets/fuxianchengzi/p04_img01.png",
+      "assets/fuxianchengzi/p04_img02.png",
+      "assets/fuxianchengzi/p05_img01.png",
+      "assets/fuxianchengzi/p06_img02.png",
+      "assets/fuxianchengzi/p08_img02.png"
+    ],
+    "source_pages": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8
+    ]
+  },
+  {
+    "id": "genworld",
+    "title": "生成世",
+    "category": "AIGC / 叙事平台",
+    "status": "text_ready_assets_pending",
+    "one_liner": "面向互动叙事创作的生成式 AI 产品概念，探索模块化剧本组织、多 Agent 分工及剧情体验。",
+    "role": "视觉设计为主，参与部分功能策划；具体职责以最新版项目资料为准",
+    "source": "作品集0907-预览版.pdf（第6页）；LVMH 设计简历",
+    "details": "旧版作品集展示了首页、剧本存档、剧情游戏、个人主页等功能模块，以及模块化卡片组合、多 Agent 分类控制等方案。",
+    "source_pages": [
+      6
+    ]
+  },
+  {
+    "id": "aigue",
+    "title": "AIgue 吵架复盘机",
+    "category": "AI 产品概念 / 情绪交互",
+    "status": "text_ready_assets_pending",
+    "one_liner": "以争吵录音与关键节点复盘为入口，帮助用户回看表达、情绪与意图之间的关系。",
+    "role": "待核实具体负责范围",
+    "source": "作品集0907-预览版.pdf（第7–8页）",
+    "details": "包含录音导入、时间线节点、情绪与动机识别界面，以及可回顾的个人档案；材料以设计概念和交互方案为主，不应写作已上线产品。",
+    "source_pages": [
+      7,
+      8
+    ]
+  },
+  {
+    "id": "vinyl",
+    "title": "马丁·黑胶的唱片店",
+    "category": "AI 创意网页 / 交互体验",
+    "status": "text_ready_assets_pending",
+    "one_liner": "通过情景对话与生成式工具，为访客定制个人化的虚拟唱片体验。",
+    "role": "待核实",
+    "source": "作品集0907-预览版.pdf（第4页）",
+    "details": "旧版作品集列出 ChatGPT、ComfyUI、Suno 等工具，以及用户输入、Agent 对话、关键词提取、提示词生成、唱片定制等流程。",
+    "source_pages": [
+      4
+    ]
+  },
+  {
+    "id": "voice3d",
+    "title": "语音实时交互生成模型",
+    "category": "AI / 生成式交互实验",
+    "status": "text_ready_assets_pending",
+    "one_liner": "探索语音输入、语言模型、ComfyUI 与 TouchDesigner 之间的实时生成链路。",
+    "role": "待核实",
+    "source": "作品集0907-预览版.pdf（第5页）",
+    "details": "材料记录语音转写、LLM 处理提示词、生成图像与 3D、TouchDesigner 粒子呈现的技术流程；原文件称特定 RTX4070 测试环境下响应约 5–7 秒，发布前建议复测。",
+    "source_pages": [
+      5
+    ]
+  },
+  {
+    "id": "drifting",
+    "title": "漂流植物倡议",
+    "category": "AI Agent / 推测性交互",
+    "status": "text_ready_assets_pending",
+    "one_liner": "围绕植物生理信号、环境数据与语言模型，探索非人类交流的可能表达。",
+    "role": "待核实",
+    "source": "作品集0907-预览版.pdf（第9–12页）",
+    "details": "文档包含传感器输入、火星天气数据、多 Agent 处理流程、概念性的地球终端以及用户测试记录。展示时应明确研究/推测性质，不应宣称真实理解植物语言。",
+    "source_pages": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "station",
+    "title": "漂流植物空间站",
+    "category": "系统概念设计",
+    "status": "text_ready_assets_pending",
+    "one_liner": "面向未来深空生活的植物—人—AI 共生空间系统设想。",
+    "role": "待核实",
+    "source": "作品集0907-预览版.pdf（第13–15页）",
+    "details": "三层空间站功能构想，包含实验舱、生活舱、离心舱、植物中控与数据交互系统。属于概念系统设计。",
+    "source_pages": [
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "id": "mirror",
+    "title": "镜像协议",
+    "category": "Arduino / 交互装置",
+    "status": "text_ready_assets_pending",
+    "one_liner": "以避光、避障及镜面反馈构建人与环境规则之间的交互隐喻。",
+    "role": "待核实",
+    "source": "作品集0907-预览版.pdf（第16页）",
+    "details": "旧版文档涉及光敏、超声波传感器、舵机、摄像头与 TouchDesigner 的交互逻辑。",
+    "source_pages": [
+      16
+    ]
+  },
+  {
+    "id": "mountains",
+    "title": "水远山遥",
+    "category": "Arduino / 交互装置",
+    "status": "text_ready_assets_pending",
+    "one_liner": "小船移动触发山峦灯光的连续响应，让观众参与生成一幅动态青绿山水。",
+    "role": "待核实",
+    "source": "作品集0907-预览版.pdf（第17页）",
+    "details": "材料描述光敏传感、呼吸灯与小船行进联动山峦点亮的机制。",
+    "source_pages": [
+      17
+    ]
+  },
+  {
+    "id": "nava",
+    "title": "NAVA",
+    "category": "AI 产品 / UX",
+    "status": "partial",
+    "one_liner": "探索健康信息整合、个性化建议与趋势呈现的 AI 健康管理产品。",
+    "role": "参与产品设计与体验设计",
+    "source": "LVMH 设计简历；新版界面/案例需另行提供",
+    "details": "现有简历能支持项目方向与大致职责，但不足以制作新版完整案例；不宜据此生成虚构 UI。"
+  },
+  {
+    "id": "polyai",
+    "title": "PolyAI",
+    "category": "AI 工具 / 用户研究",
+    "status": "partial",
+    "one_liner": "AI 工具检索与对比平台相关的交互流程与用户研究实践。",
+    "role": "参与交互流程、问卷与用户研究",
+    "source": "LVMH 设计简历；完整项目素材待补",
+    "details": "当前仅有经历摘要，不能据此添加未核实的数据结果。"
+  },
+  {
+    "id": "luotu",
+    "title": "络图",
+    "category": "AI 教学平台",
+    "status": "pending",
+    "one_liner": "项目资料待整理",
+    "role": "待核实",
+    "source": "未找到足以支持独立案例的文件",
+    "details": ""
+  },
+  {
+    "id": "foshouyin",
+    "title": "佛手印",
+    "category": "互动影像",
+    "status": "pending",
+    "one_liner": "项目资料待整理",
+    "role": "待核实",
+    "source": "本次可读取材料中未找到足以制作案例的完整内容",
+    "details": ""
+  },
+  {
+    "id": "jinghai",
+    "title": "镜海桌宠",
+    "category": "个人实验",
+    "status": "pending",
+    "one_liner": "项目资料待整理",
+    "role": "待核实",
+    "source": "待补充"
+  },
+  {
+    "id": "speculardeep",
+    "title": "SpecularDeep",
+    "category": "个人实验",
+    "status": "pending",
+    "one_liner": "项目资料待整理",
+    "role": "待核实",
+    "source": "待补充"
+  }
+]

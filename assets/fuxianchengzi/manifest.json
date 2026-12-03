@@ -1,0 +1,107 @@
+[
+  {
+    "file": "assets/fuxianchengzi/p01_img01.png",
+    "source_page": 1,
+    "width": 1080,
+    "height": 608,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p02_img01.png",
+    "source_page": 2,
+    "width": 1006,
+    "height": 796,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p03_img01.png",
+    "source_page": 3,
+    "width": 1080,
+    "height": 500,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p04_img01.png",
+    "source_page": 4,
+    "width": 942,
+    "height": 560,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p04_img02.png",
+    "source_page": 4,
+    "width": 1080,
+    "height": 526,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p04_img03.png",
+    "source_page": 4,
+    "width": 1080,
+    "height": 507,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p05_img01.png",
+    "source_page": 5,
+    "width": 1080,
+    "height": 662,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p05_img02.png",
+    "source_page": 5,
+    "width": 1080,
+    "height": 608,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p06_img01.png",
+    "source_page": 6,
+    "width": 345,
+    "height": 355,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p06_img02.png",
+    "source_page": 6,
+    "width": 480,
+    "height": 360,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p07_img01.png",
+    "source_page": 7,
+    "width": 480,
+    "height": 360,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p07_img02.png",
+    "source_page": 7,
+    "width": 480,
+    "height": 360,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p08_img01.png",
+    "source_page": 8,
+    "width": 811,
+    "height": 608,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p08_img02.png",
+    "source_page": 8,
+    "width": 1024,
+    "height": 768,
+    "type": "embedded_image"
+  },
+  {
+    "file": "assets/fuxianchengzi/p09_img01.png",
+    "source_page": 9,
+    "width": 638,
+    "height": 360,
+    "type": "embedded_image"
+  }
+]
