@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
-  <script>try{if(localStorage.getItem("yue_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
+  <script>try{if(localStorage.getItem("yue_theme")==="light")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#e9e9ed">
+    <meta name="theme-color" content="#05050b">
     <link rel="icon" href="favicon.svg?v=20261209b" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,8 +34,8 @@
         <a href="#contact"><b>CONTACT</b><span>联系</span></a>
       </nav>
       <div class="header-actions">
-        <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-pressed="false" title="切换极光黑夜 / 柔雾天幕主题">
-          🌙 NIGHT <span>极光</span>
+        <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-pressed="true" title="切换极光黑夜 / 柔雾天幕主题">
+          ☀️ DAY <span>天幕</span>
         </button>
         <button class="header-agent" id="agent-nav" type="button">
           ASK YUE <span>问问</span> <em aria-hidden="true">↗</em>
@@ -736,7 +736,7 @@
       <div class="agent-disclaimer">本地演示 · 未连接在线模型 · 不上传数据</div>
     </aside>
 
-    <script src="home.js?v=20261209c"></script>
+    <script src="home.js?v=20261210a"></script>
     <script src="laser-trail.js?v=20261208z"></script>
   </body>
 </html>

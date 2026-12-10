@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
-  <script>try{if(localStorage.getItem("yue_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
+  <script>try{if(localStorage.getItem("yue_theme")==="light")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="刘樾（LIU YUE）— AI 产品经理实习生一页纸 A4 简历，支持在线预览与一键导出 PDF。">
@@ -687,7 +687,7 @@
       <span class="toolbar-tip">一页纸 A4 瑞士网格排版 · 导出 PDF 时建议勾选「背景图形」并关闭「页眉和页脚」</span>
     </div>
     <div class="toolbar-actions">
-      <button type="button" id="toggle-site-theme">🌙 NIGHT</button>
+      <button type="button" id="toggle-site-theme">☀️ DAY</button>
       <button type="button" id="toggle-theme">切换为纯黑白版</button>
       <button type="button" class="btn-primary" id="export-pdf-btn">导出 PDF ↗</button>
     </div>
@@ -924,7 +924,7 @@
       try { localStorage.setItem("yue_theme", isDark ? "dark" : "light"); } catch (_) {}
     }
     try {
-      if (localStorage.getItem("yue_theme") === "dark") applySiteTheme("dark");
+      applySiteTheme(localStorage.getItem("yue_theme") === "light" ? "light" : "dark");
     } catch (_) {}
     if (siteThemeBtn) {
       siteThemeBtn.addEventListener("click", () => {

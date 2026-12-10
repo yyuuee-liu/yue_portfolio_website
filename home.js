@@ -142,8 +142,10 @@
   }
   try {
     const savedTheme = localStorage.getItem("yue_theme");
-    if (savedTheme === "dark") applyTheme("dark");
-  } catch (_) {}
+    applyTheme(savedTheme === "light" ? "light" : "dark");
+  } catch (_) {
+    applyTheme("dark");
+  }
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";

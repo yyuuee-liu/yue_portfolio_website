@@ -19,10 +19,10 @@
     } catch (_) {}
   }
   try {
-    if (localStorage.getItem("yue_theme") === "dark") {
-      syncSecondaryTheme("dark");
-    }
-  } catch (_) {}
+    syncSecondaryTheme(localStorage.getItem("yue_theme") === "light" ? "light" : "dark");
+  } catch (_) {
+    syncSecondaryTheme("dark");
+  }
   const secondaryThemeBtn = document.querySelector(".content-theme-btn");
   if (secondaryThemeBtn) {
     secondaryThemeBtn.addEventListener("click", () => {
