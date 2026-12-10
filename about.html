@@ -1,23 +1,32 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <script>try{if(localStorage.getItem("yue_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#19191b">
+  <meta name="theme-color" content="#f6f4fa">
   <meta name="description" content="刘樾的教育、实践经历、荣誉与能力档案。">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=20261209a" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>个人档案｜刘樾</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261209j">
 </head>
 <body class="content-page about-page">
   <a class="skip-link" href="#profile">跳至个人档案</a>
   <header class="content-header">
-    <a class="content-logo" href="index.html#home">YUE_OS<span></span></a>
-    <nav aria-label="个人档案导航">
-      <a href="index.html#work">精选项目</a>
-      <a href="projects.html">项目档案</a>
-      <a href="index.html#lab">实验室</a>
-      <a href="index.html#contact">联系</a>
+    <div class="header-left">
+      <a class="back-home-btn" href="index.html#home" aria-label="返回主页">← HOME <span>返回</span></a>
+      <a class="content-logo" href="index.html#home">YUE_OS<span></span></a>
+    </div>
+    <nav aria-label="全站导航">
+      <a href="index.html#work"><b>WORKS</b><span>作品</span></a>
+      <a href="gallery.html"><b>GALLERY</b><span>画廊</span></a>
+      <a href="about.html"><b>PROFILE</b><span>档案</span></a>
+      <a href="resume.html"><b>RESUME</b><span>简历</span></a>
+      <a href="index.html#contact"><b>CONTACT</b><span>联系</span></a>
+      <button type="button" class="content-theme-btn" aria-pressed="false" title="切换极光黑夜 / 柔雾天幕">🌙 NIGHT <span>极光</span></button>
     </nav>
   </header>
 
@@ -55,19 +64,19 @@
       <div class="profile-section-heading"><span>02</span><h2 id="experience-title">实践与研究</h2></div>
       <div class="experience-list">
         <article data-reveal>
-          <div class="experience-meta"><span>研究</span><time>时间以最终材料为准</time></div>
-          <h3>清华大学人机交互与普适计算实验室</h3>
-          <p>参与 AI Agent 相关交互设计、用户实验与用户研究工作。</p>
+          <div class="experience-meta"><span>实习 · 在研</span><time>2025.12 — 至今</time></div>
+          <h3>清华大学人机交互与普适计算实验室 · PolyAI</h3>
+          <p>担任交互设计实习生，参与在研 AI 搜索工具 PolyAI 的核心交互流程设计、界面设计与多轮用户测试，持续推动检索与对比体验优化。</p>
+        </article>
+        <article data-reveal>
+          <div class="experience-meta"><span>准上线产品</span><time>2025.08 — 2026.09</time></div>
+          <h3>生成世（GEN-WORLD）多 Agent 叙事平台</h3>
+          <p>负责核心 UI 视觉设计并参与部分功能策划，历时一年完成多轮大版本迭代，覆盖剧情数值联动、回溯卡、AI 生成反馈闭环与 UGC 社区。</p>
         </article>
         <article data-reveal>
           <div class="experience-meta"><span>实习</span><time>2025.05 — 2025.09</time></div>
           <h3>么么卡游戏公司 · 交互设计实习</h3>
-          <p>参与界面与交互设计、需求跟进、跨岗位协作，并使用 FairyGUI 推进界面落地。</p>
-        </article>
-        <article data-reveal>
-          <div class="experience-meta"><span>设计实践</span><time>项目制</time></div>
-          <h3>沉浸式体验与展览设计</h3>
-          <p>参与爱奇艺迷雾剧场 Vision Pro 沉浸式观影场景设计，以及搜狐“看展”相关设计项目。以上为项目实践，不作为雇佣经历表述。</p>
+          <p>参与界面与交互设计、需求跟进、跨岗位协作，并使用 FairyGUI 推进界面组件规范与工程落地。</p>
         </article>
       </div>
     </section>
@@ -81,9 +90,9 @@
           <p>参与第 33、34 届校园歌手大赛及 2024 年毕业生音乐节的全流程组织，重点负责宣传、嘉宾沟通和现场执行。2024 年获清华大学学生会优秀骨干。</p>
         </article>
         <article data-reveal>
-          <div class="experience-meta"><span>社会实践</span><time>宣传组</time></div>
-          <h3>清华大学乡村振兴工作站</h3>
-          <p>作为宣传组骨干参与乡村振兴相关社会实践与传播项目，承担视觉内容创作和宣传工作。</p>
+          <div class="experience-meta"><span>内容增长与实践</span><time>持续运营</time></div>
+          <h3>自媒体内容增长与行业设计实践</h3>
+          <p>独立运营小红书账号涨粉 1.4w+、累计赞藏 13w+；清华乡村振兴工作站宣传组骨干，B 站宣传视频播放 3w+、赞藏 2k+；曾参与爱奇艺迷雾剧场 Vision Pro 沉浸式观影及搜狐“看展”项目实践。</p>
         </article>
       </div>
     </section>
@@ -94,6 +103,7 @@
         <div>
           <h3>毕业与学业荣誉</h3>
           <ul>
+            <li><time>2026</time><span>HRI 2026 论文共同第一作者（Wipey 具身智能白板交互机器人）</span></li>
             <li><time>2026</time><span>清华大学优秀毕业成果、清华大学美术学院优秀本科毕业成果</span></li>
             <li><time>2026</time><span>清华大学优良本科毕业生</span></li>
             <li><time>2026</time><span>清华大学三好学生</span></li>
@@ -116,16 +126,20 @@
     <section class="profile-section" aria-labelledby="skills-title">
       <div class="profile-section-heading"><span>05</span><h2 id="skills-title">能力与工具</h2></div>
       <div class="skill-groups">
-        <article><span>产品与研究</span><p>交互流程、信息架构、用户研究、问卷设计、原型设计</p></article>
-        <article><span>AI 与原型</span><p>生成式 AI 工作流、ComfyUI、AI 辅助编程、JavaScript、Python</p></article>
-        <article><span>创意技术</span><p>Unity、TouchDesigner、Arduino、ESP32、Blender</p></article>
-        <article><span>视觉与界面</span><p>Figma、Photoshop、Illustrator、After Effects、FairyGUI</p></article>
+        <article><span>AI 产品与研究</span><p>交互流程、信息架构、用户测试与对照实验、PRD 撰写、数值与经济机制设计</p></article>
+        <article><span>AI 与原型开发</span><p>Prompt / Context 治理、LLM Agent 与 A2UI、Python、JavaScript / TypeScript、Electron、ComfyUI</p></article>
+        <article><span>软硬件与创意技术</span><p>Unity、TouchDesigner、Blender、Arduino、ESP32</p></article>
+        <article><span>视觉与设计系统</span><p>Figma（Design System）、FairyGUI、Photoshop、Illustrator、After Effects</p></article>
       </div>
     </section>
 
     <section class="profile-contact">
-      <div><p class="kicker">联系</p><h2>有想法，欢迎来聊。</h2></div>
-      <a class="solid-link" href="mailto:yue1586315796@gmail.com">发送邮件</a>
+      <div><p class="kicker">联系与简历</p><h2>有想法，欢迎来聊。</h2></div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <a class="solid-link" href="resume.html">一页简历 / 导出 PDF ↗</a>
+        <a class="solid-link" href="https://xhslink.com/o/5X2h5Wp09p4" target="_blank" rel="noreferrer">小红书主页（1.4w+）↗</a>
+        <a class="solid-link" href="mailto:yue1586315796@gmail.com">发送邮件</a>
+      </div>
     </section>
   </main>
 
@@ -134,6 +148,6 @@
     <span>公开档案不包含手机号、GPA 或未核实就业状态</span>
     <a href="#profile">回到顶部</a>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261209c"></script>
 </body>
 </html>

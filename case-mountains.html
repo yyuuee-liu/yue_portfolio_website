@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script>try{if(localStorage.getItem("yue_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4fa">
+  <meta name="description" content="水远山遥（Distant Waters & Remote Mountains）— 以青绿山水为灵感的 Arduino 亚克力实体交互装置，小船穿行点亮群山并由群山反哺光亮。">
+  <link rel="icon" href="favicon.svg?v=20261209a" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>水远山遥｜刘樾</title>
+  <link rel="stylesheet" href="style.css?v=20261209j">
+</head>
+<body class="content-page case-page">
+  <a class="skip-link" href="#project">跳至案例内容</a>
+  <header class="content-header">
+    <div class="header-left">
+      <a class="back-home-btn" href="index.html#home" aria-label="返回主页">← HOME <span>返回</span></a>
+      <a class="content-logo" href="index.html#home">YUE_OS<span></span></a>
+    </div>
+    <nav aria-label="全站导航">
+      <a href="index.html#work"><b>WORKS</b><span>作品</span></a>
+      <a href="gallery.html"><b>GALLERY</b><span>画廊</span></a>
+      <a href="about.html"><b>PROFILE</b><span>档案</span></a>
+      <a href="resume.html"><b>RESUME</b><span>简历</span></a>
+      <a href="index.html#contact"><b>CONTACT</b><span>联系</span></a>
+      <button type="button" class="content-theme-btn" aria-pressed="false" title="切换极光黑夜 / 柔雾天幕">🌙 NIGHT <span>极光</span></button>
+    </nav>
+  </header>
+
+  <main id="project">
+    <section class="case-hero content-shell" aria-labelledby="case-title">
+      <div class="page-label"><span>完整案例 / 15</span><span>Arduino 实体交互装置 · 东方青绿山水</span></div>
+      <div class="case-heading">
+        <div>
+          <p class="case-award"><span aria-hidden="true"></span>亚克力实体山峦 · 舟山互亮光敏传感交互</p>
+          <p class="kicker">DISTANT WATERS &amp; REMOTE MOUNTAINS</p>
+          <h1 id="case-title">水远山遥<span>。</span></h1>
+        </div>
+        <p class="case-lede">“船在画中游”——以透明亚克力弯折出层叠起伏的青绿山峦，观众牵引一叶发光小舟穿越崎岖水道，沿途群青色山峰依次感应亮起并反哺小船微光，随航行轨迹在眼前铺展出一幅由自己亲手点亮的立体青绿山水。</p>
+      </div>
+      <dl class="case-meta" aria-label="项目基本信息">
+        <div><dt>作品形式</dt><dd>Arduino 物理计算交互装置 · 东方意境空间实验</dd></div>
+        <div><dt>核心材料</dt><dd>热弯透明亚克力山峰层叠结构 · 水道导槽 · 发光纸舟</dd></div>
+        <div><dt>传感交互</dt><dd>底层青绿呼吸灯唤醒 · 光敏传感器阵列 · 双向亮度反馈</dd></div>
+        <div><dt>美学意象</dt><dd>传统青绿山水画（石青、石绿）的立体光影与行旅叙事转译</dd></div>
+      </dl>
+
+      <div class="case-metrics" aria-label="交互机制概览">
+        <article>
+          <span>启动仪式</span>
+          <strong>呼吸 <em>唤醒</em></strong>
+          <p>底层青绿呼吸灯渐亮，触发小船底部光敏元件点亮船灯</p>
+        </article>
+        <article>
+          <span>行进互动</span>
+          <strong>移步 <em>换景</em></strong>
+          <p>小船沿透明亚克力崎岖航道前行，所经群青山峰依次感应点亮</p>
+        </article>
+        <article>
+          <span>光影回馈</span>
+          <strong>舟山 <em>互映</em></strong>
+          <p>亮起的山峰会同步为小船补充自身亮度，呼应行旅与自然的共鸣</p>
+        </article>
+        <article>
+          <span>最终意象</span>
+          <strong>动态 <em>画卷</em></strong>
+          <p>每一次不同路径的航行，都生成一幅独属于观众的立体青绿山水</p>
+        </article>
+      </div>
+    </section>
+
+    <figure class="hero-media content-shell media-frame" data-reveal>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="assets/archive/mountains-video-poster.jpg"
+        width="1280"
+        height="720"
+      >
+        <source src="assets/archive/mountains-demo.mp4" type="video/mp4">
+        你的浏览器暂不支持内嵌视频播放。
+      </video>
+      <figcaption><span class="video-badge">DEMO VIDEO · 装置实拍</span>水远山遥实体装置实拍演示视频：直观记录呼吸唤醒、发光小舟穿行水道与青绿群山依次感应互亮的完整过程</figcaption>
+    </figure>
+
+    <figure class="wide-media media-frame" style="margin-top: 24px;" data-reveal>
+      <img src="assets/archive/cover-mountains.jpg" alt="水远山遥热弯透明亚克力山峦在暗场中透出青绿色与群青色光晕" width="960" height="600" loading="lazy">
+      <figcaption>实体装置近景：光沿着透明亚克力弧面边缘勾勒出青绿与群青交织的山脊线，模拟传统设色山水的清透层次</figcaption>
+    </figure>
+
+    <section class="case-section content-shell" aria-labelledby="mountain-mech-title">
+      <div class="section-rail"><span>01</span><p>交互机制与东方美学转译</p></div>
+      <div class="section-copy" data-reveal>
+        <p class="kicker">从静态卷轴到“光随舟行、山与舟应”的具身行旅</p>
+        <h2 id="mountain-mech-title">用极简的光敏双向接力，复现“船在画中游”的温润诗意。</h2>
+        <p>中国传统山水画讲究“可游可居”的散点透视，观众的视线随路径游移而展开画境。《水远山遥》借由透明亚克力极佳的导光特性，把平面的青绿山水立于暗场桌台之上，设计了一套细腻而安静的物理光传感闭环：</p>
+        <ol class="mechanism-list">
+          <li>
+            <span>青绿呼吸唤醒与初启孤舟</span>
+            <p>装置激活瞬间，底座石绿色呼吸灯缓缓亮起；停泊在水口处的小船依靠底部光敏传感器捕获这束柔和底光，点亮自身暖光，仿佛孤舟待发。</p>
+          </li>
+          <li>
+            <span>崎岖水道穿行与群山依次应和</span>
+            <p>小船在错落的亚克力山谷间沿曲折水道缓慢前行，沿途埋设在各座山峰底部的传感节点逐一感知小船驶近，依行进序列点亮不同层次的群青与石绿峰峦。</p>
+          </li>
+          <li>
+            <span>山峰反哺亮度，共创专属画卷</span>
+            <p>为了赋予“人在山水中获得力量”的情感隐喻，当周边山峰被点亮时，小船也会因感应到环境光增强而补充自身亮度——走得越远，眼前的山水越开阔，舟上之光亦愈发明澈。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <figure class="wide-media media-frame" data-reveal>
+      <img src="assets/archive/mountains.jpg" alt="水远山遥完整展板：青绿山水亚克力近景、装置整体俯拍与发光小船穿行特写" width="2000" height="566" loading="lazy">
+      <figcaption>完整装置实拍展板（点击放大浏览左侧山峦光影、中央完整亚克力结构与右下角发光小船特写）</figcaption>
+    </figure>
+
+    <section class="case-next content-shell">
+      <div>
+        <p class="kicker">下一个完整案例</p>
+        <h2>天工赋形 · OMNI 机器人外观设计</h2>
+      </div>
+      <a class="solid-link" href="case-tiangong.html#project">查看下一案例 ↗</a>
+    </section>
+  </main>
+
+  <footer class="content-footer">
+    <span>© 2026 YUE_OS / 刘樾</span>
+    <span>资料来源：个人作品集原版展板（Project 08）</span>
+    <a href="#project">回到顶部</a>
+  </footer>
+  <script src="script.js?v=20261209c"></script>
+</body>
+</html>

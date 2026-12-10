@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script>try{if(localStorage.getItem("yue_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4fa">
+  <meta name="description" content="马丁·黑胶的唱片店 — 结合 ChatGPT、ComfyUI 与 Suno AI 的情景对话式复古沉浸交互网页设计。">
+  <link rel="icon" href="favicon.svg?v=20261209a" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>马丁·黑胶的唱片店｜刘樾</title>
+  <link rel="stylesheet" href="style.css?v=20261209j">
+</head>
+<body class="content-page case-page">
+  <a class="skip-link" href="#project">跳至案例内容</a>
+  <header class="content-header">
+    <div class="header-left">
+      <a class="back-home-btn" href="index.html#home" aria-label="返回主页">← HOME <span>返回</span></a>
+      <a class="content-logo" href="index.html#home">YUE_OS<span></span></a>
+    </div>
+    <nav aria-label="全站导航">
+      <a href="index.html#work"><b>WORKS</b><span>作品</span></a>
+      <a href="gallery.html"><b>GALLERY</b><span>画廊</span></a>
+      <a href="about.html"><b>PROFILE</b><span>档案</span></a>
+      <a href="resume.html"><b>RESUME</b><span>简历</span></a>
+      <a href="index.html#contact"><b>CONTACT</b><span>联系</span></a>
+      <button type="button" class="content-theme-btn" aria-pressed="false" title="切换极光黑夜 / 柔雾天幕">🌙 NIGHT <span>极光</span></button>
+    </nav>
+  </header>
+
+  <main id="project">
+    <section class="case-hero content-shell" aria-labelledby="case-title">
+      <div class="page-label"><span>完整案例 / 09</span><span>AIGC 创意网页 · 情景对话式交互</span></div>
+      <div class="case-heading">
+        <div>
+          <p class="case-award"><span aria-hidden="true"></span>ChatGPT + ComfyUI + Suno AI 多模态编排</p>
+          <p class="kicker">MARTIN VINYL'S VINTAGE RECORD STORE</p>
+          <h1 id="case-title">马丁·黑胶的唱片店<span>。</span></h1>
+        </div>
+        <p class="case-lede">用生成式 AI 在数字世界重新构建一家属于每个人的复古唱片店：把冰冷的“写 Prompt 填表单”转化为与电视头店主马丁的深夜闲聊，在一次次对话中定制出只属于你当下心境的专属磁带与黑胶唱片。</p>
+      </div>
+      <dl class="case-meta" aria-label="项目基本信息">
+        <div><dt>项目形式</dt><dd>沉浸式复古交互网页设计与多模态 AIGC 编排</dd></div>
+        <div><dt>核心技术栈</dt><dd>GPT-4o（情景对话与选词标注）· ComfyUI（Flux1-dev + LoRA 封面）· Suno 3.5（曲目生成）</dd></div>
+        <div><dt>页面架构</dt><dd>前台（NPC 对话选词）→ 样带播放器（6 大曲风试听与声波）→ 礼品包装台</dd></div>
+        <div><dt>设计焦点</dt><dd>以性格鲜明的复古店主与拟物卡带仪式，消解普通用户的 AIGC 提示词门槛与生成等待焦虑</dd></div>
+      </dl>
+
+      <div class="case-metrics" aria-label="体验链路概览">
+        <article>
+          <span>对话标注协议</span>
+          <strong>3 <em>类槽位</em></strong>
+          <p>由 GPT-4o 自动标注 \mood{} / \style{} / \story{}，集齐各 ≥2 词即触发定制</p>
+        </article>
+        <article>
+          <span>预设复古流派</span>
+          <strong>6 <em>大曲风</em></strong>
+          <p>Barbershop / Baroque / Blues / Big Band Jazz / Funk&amp;RnB / Hardcore Punk</p>
+        </article>
+        <article>
+          <span>情绪二维编码</span>
+          <strong>A–E × M–Q</strong>
+          <p>情绪极性 × 激烈度双字母编码，先检索预设曲库秒级响应，缺省再实时生成</p>
+        </article>
+        <article>
+          <span>角色人格锚点</span>
+          <strong>55 <em>岁店主</em></strong>
+          <p>马丁·黑胶（Martin Vinyl）：尖刻毒舌却深藏温柔的老派摇滚乐迷</p>
+        </article>
+      </div>
+    </section>
+
+    <figure class="hero-media content-shell media-frame" data-reveal>
+      <img src="assets/archive/cover-vinyl.jpg" alt="马丁黑胶的唱片店复古磁带播放器与情景对话界面" width="960" height="600">
+      <figcaption>核心网页界面：复古唱片店前台与店主马丁·黑胶对话，顶部实时收集点击选中的「心情 / 风格 / 故事」关键词槽位</figcaption>
+    </figure>
+
+    <section class="case-section content-shell" aria-labelledby="vinyl-insight-title">
+      <div class="section-rail"><span>01</span><p>背景洞察与 NPC 人格设定</p></div>
+      <div class="section-copy" data-reveal>
+        <p class="kicker">让普通人不用懂“提示词工程”，也能在老唱片店里拥有专属创作</p>
+        <h2 id="vinyl-insight-title">把参数表单藏进一场与“傲娇老店主”的深夜对话仪式里。</h2>
+        <p>随着流媒体音乐全面普及，传统唱片与实体唱片店文化逐渐淡出日常视野；与此同时，早期的文生图、文生音乐工具往往把成排的英文标签、BPM 参数和风格权重直接丢给用户，让真正有表达欲的普通人望而却步。我们希望在数字空间中重现一家有温度的复古唱片店，面向喜爱复古文化的年轻一代与经典音乐爱好者，提供兼具情绪共鸣与视听沉浸的定制体验。</p>
+        <p>为了让对话不流于机械的客服问答，我们为店主<strong>马丁·黑胶（Martin Vinyl，55 岁）</strong>塑造了极具记忆点的反差人格：他一生埋头在摇滚梦里却始终未能触及顶峰，依旧活在 20 世纪黄金年代的阴影中。他古怪、傲娇、言语尖锐直白，一边懒散整理古董唱片一边对顾客冷嘲热讽，实则小心翼翼地收集每一位访客的心情、偏好与故事——<strong>“既尖刻又充满温柔的矛盾感”</strong>，正是引导用户敞开心扉的情感钥匙。</p>
+      </div>
+    </section>
+
+    <section class="case-section content-shell" aria-labelledby="vinyl-flow-title">
+      <div class="section-rail"><span>02</span><p>三段式交互架构与多模态技术实现</p></div>
+      <div class="section-copy" data-reveal>
+        <p class="kicker">前台对话 → 样带试听 → 礼品包装台 · 解决“触发割裂”与“生成等待”两大难题</p>
+        <h2 id="vinyl-flow-title">从一句随口吐槽，到一盘可试听、可包装的专属磁带。</h2>
+        <ol class="mechanism-list">
+          <li>
+            <span>前台对话与结构化选词机制（解决交互触发割裂）</span>
+            <p>早期若让 AI 在后台直接分析聊天并跳转页面，容易出现节奏割裂和上下文“失忆”。因此我们通过 System Prompt 约定 GPT-4o 在回复中用 <code>\mood{情绪}</code>、<code>\style{风格}</code>、<code>\story{故事}</code> 标记重点语词，前端通过正则实时渲染为可点击高亮词条。用户点击即可收入顶部分类槽位；对话超过 4 句时还会温和弹出提示引导前往试听，当三类关键词均收集 <strong>≥ 2 个</strong> 时自动触发匹配并跳转交付。全站通过 <code>localStorage</code> 持久化保存聊天记录与 NPC 状态，刷新不丢失。</p>
+          </li>
+          <li>
+            <span>样带播放器与 Canvas 实时声波</span>
+            <p>经过对 Suno 3.5 各流派稳定性的多轮实测筛选，在样带试听页精选并预设了 6 种古典与复古辨识度最高的曲风：<code>01-Barbershop</code>、<code>02-Baroque</code>、<code>03-Blues</code>、<code>04-Big Band Jazz</code>、<code>05-Funk&amp;RnB</code> 与 <code>06-Hardcore Punk</code>。播放器中央基于 HTML5 <code>Canvas</code> 与 <code>Math.sin</code> 正弦函数绘制多层彩色声波，随音乐播放与暂停实时切换振幅与流速。</p>
+          </li>
+          <li>
+            <span>情绪二维编码 × 曲库兜底与双路在线生成（平衡 1 分钟等待）</span>
+            <p>在线调用 Suno 3.5 与 ComfyUI（<code>Flux1-dev</code> 底模 + <code>Mechanicaloom LoRA</code> + 复古磁带 Clip 提示词）实时生成单首曲目与封面约需 1 分钟。为平衡用户等待体验，我们设计了 <strong>情绪极性（A 积极–E 消极）× 激烈程度（M 平静–Q 激荡）</strong> 的双字母编码（如 <code>BN</code> 表示较积极且偏平静），结合推荐曲风代码先检索本地预设曲库秒级响应；若无精准匹配，再发起在线生成并自动将新曲目回存曲库，同时支持后续向礼品包装台与 VR/办公伴随式复古音响场景延展。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section content-shell" aria-labelledby="vinyl-visual-title">
+      <div class="section-rail"><span>03</span><p>视觉风格与 UI 细节迭代复盘</p></div>
+      <div class="section-copy" data-reveal>
+        <p class="kicker">从像素风试水到 1970–1990s 写实拟物复古质感</p>
+        <h2 id="vinyl-visual-title">历经 5 版对话框与材质转向，让界面真正融入老唱片店空间。</h2>
+        <ol class="mechanism-list">
+          <li>
+            <span>经典复古工业配色基调</span>
+            <p>色彩体系取材于 20 世纪经典复古电子产品（如 Sony Walkman 标志性橙色耳机与老式磁带收音机），确立了<strong>深沉黑 + 温暖活力橙 + 高亮白点缀</strong>的三色基调，并通过不同明度的橙色拉开复古层次。</p>
+          </li>
+          <li>
+            <span>NPC 形象与磁带载体转向写实厚涂</span>
+            <p>初期曾尝试像素风立绘与像素化磁带，但实测发现细节丰富度与耐看度远不如写实风格，且难以与环境道具统一；同时对比 CD/DVD 与磁带的流行年代后，最终锁定 1970–1990 年代的实体磁带载体，借助 Midjourney 图生图迭代调整马丁动作姿态，全面转向写实厚涂与拟物化质感，并配合鼠标位移视差与悬浮动态增强临场感。</p>
+          </li>
+          <li>
+            <span>首页对话框 5 轮精细迭代</span>
+            <p>对话框从最初过于现代的扁平色块出发，尝试将老式电视/显像管屏幕质感移植到交互框中；历经 2–3 版黑底白字（契合风格但色相略硬）与第 4 版素白（与暗暖环境割裂）的反复权衡，最终在第 5 版融合老式显示器边框与克制对比度，做到既不突兀又不被背景吞没。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <figure class="wide-media media-frame" data-reveal>
+      <img src="assets/archive/vinyl.jpg" alt="马丁黑胶的唱片店完整视觉展板：角色设定、磁带定制界面、情景对话页与多模态工作流" width="2000" height="566" loading="lazy">
+      <figcaption>完整项目展板（点击放大浏览角色立绘、卡带视觉、对话界面与 AI 生成流程图）</figcaption>
+    </figure>
+
+    <section class="case-next content-shell">
+      <div>
+        <p class="kicker">下一个完整案例</p>
+        <h2>语音实时交互生成模型</h2>
+      </div>
+      <a class="solid-link" href="case-voice3d.html#project">查看下一案例 ↗</a>
+    </section>
+  </main>
+
+  <footer class="content-footer">
+    <span>© 2026 YUE_OS / 刘樾</span>
+    <span>资料来源：个人作品集原版展板（Project 01）</span>
+    <a href="#project">回到顶部</a>
+  </footer>
+  <script src="script.js?v=20261209c"></script>
+</body>
+</html>

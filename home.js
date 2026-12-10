@@ -5,34 +5,165 @@
   const coarsePointer = window.matchMedia("(pointer: coarse)");
   const hero = document.querySelector(".os-hero");
   const floatingAgent = document.querySelector("#agent-fab");
-  const systemClock = document.querySelector("#system-clock");
   let pixelFieldController = null;
-  let gameModeActive = false;
 
-  function updateClock() {
-    if (!systemClock) return;
-    const now = new Date();
-    systemClock.textContent = [now.getHours(), now.getMinutes(), now.getSeconds()]
-      .map((value) => String(value).padStart(2, "0"))
-      .join(":");
+  const siteHeader = document.querySelector("#site-header");
+  let heroPastThreshold = false;
+  function syncScrolledHeader() {
+    const scrolledDown = window.scrollY > 28 || heroPastThreshold;
+    siteHeader?.classList.toggle("is-scrolled", scrolledDown);
   }
-
-  updateClock();
-  window.setInterval(updateClock, 1000);
+  window.addEventListener("scroll", syncScrolledHeader, { passive: true });
+  syncScrolledHeader();
 
   if (hero && floatingAgent) {
     const fabObserver = new IntersectionObserver(
-      ([entry]) => floatingAgent.classList.toggle("visible", entry.intersectionRatio < 0.22),
+      ([entry]) => {
+        heroPastThreshold = entry.intersectionRatio < 0.22;
+        floatingAgent.classList.toggle("visible", heroPastThreshold);
+        syncScrolledHeader();
+      },
       { threshold: [0, 0.22, 0.5] },
     );
     fabObserver.observe(hero);
   }
 
+  /* 共享：海浪底部衔接的浅蓝→纯白柔和背景光谱（剔除浓粉与黄橙，通透轻盈护眼） */
+  const PASTEL_FOIL_STOPS = [
+    [206, 232, 255], // 清澈冰雾浅蓝
+    [192, 224, 255], // 澄澈天水蓝
+    [224, 240, 255], // 柔和淡天蓝
+    [244, 249, 255], // 微蓝珠光白
+    [255, 255, 255], // 纯净白
+  ];
+
+  function samplePastelStops(t) {
+    const clamped = Math.max(0, Math.min(1, t));
+    const scaled = clamped * (PASTEL_FOIL_STOPS.length - 1);
+    const idx = Math.min(PASTEL_FOIL_STOPS.length - 2, Math.floor(scaled));
+    const frac = scaled - idx;
+    const a = PASTEL_FOIL_STOPS[idx];
+    const b = PASTEL_FOIL_STOPS[idx + 1];
+    return [
+      a[0] + (b[0] - a[0]) * frac,
+      a[1] + (b[1] - a[1]) * frac,
+      a[2] + (b[2] - a[2]) * frac,
+    ];
+  }
+
+  /* 共享：海浪波纹几何函数 */
+  const heroWaveNoise = (x, y, time) => Math.sin(x * 7.4 + time * 0.55) * 0.14
+    + Math.sin(x * 17 - time * 0.9) * 0.075
+    + Math.cos(x * 11 + y * 10 + time * 0.5) * 0.05;
+
+  const heroWaveState = {
+    phase: 0,
+    mouseX: 0.65,
+    mouseY: 0.45,
+    vx: 0,
+    vy: 0,
+    strength: 0,
+    width: 1,
+    height: 1,
+  };
+
+  function evalHeroWaveSample(nx, ny) {
+    const t = heroWaveState.phase;
+    let waveY = 0.56 + heroWaveNoise(nx, ny, t);
+    let waveSurge = 0;
+    let widthScale = 1 + 0.16 * Math.sin(nx * 4.2 - t * 0.42);
+    if (heroWaveState.strength > 0.004) {
+      const aspect = Math.max(1, heroWaveState.width) / Math.max(1, heroWaveState.height);
+      const dxA = (nx - heroWaveState.mouseX) * aspect;
+      const dyA = ny - heroWaveState.mouseY;
+      const orbDist = Math.hypot(dxA, dyA);
+      // 扩大扰动半径与振幅：光标靠近时明显排开浪脊、泛起宽幅同心水波，滑动带出浪涌与星屑飞溅
+      const widePush = Math.exp(-(orbDist * orbDist) / 0.105) * heroWaveState.strength;
+      const tightCore = Math.exp(-(orbDist * orbDist) / 0.036) * heroWaveState.strength;
+      const speedBoost = 1 + Math.min(1.4, Math.hypot(heroWaveState.vx, heroWaveState.vy) * 32);
+      const repel = (dyA / Math.sqrt(dyA * dyA + 0.0045)) * 0.105 * tightCore * speedBoost;
+      const ripple = 0.165 * widePush * speedBoost * Math.sin(orbDist * 22 - t * 4.4);
+      const wake = heroWaveState.vy * 1.45 * widePush;
+      waveY += repel + ripple + wake;
+      waveSurge = widePush * speedBoost;
+      widthScale *= 1 + 0.34 * tightCore;
+    }
+    return { waveY, widthScale, waveSurge };
+  }
+
+  function evalPastelFoilRGB(nx, ny, t, scrollRatio = 0) {
+    // 海浪下方：浅天蓝柔和衔接；再往下及滚动至作品区时转为带有浅色流动噪点云雾的洁净白底
+    const flow = 0.08 * Math.sin(nx * 3.6 + t * 0.34) + 0.06 * Math.cos(nx * 2.1 - t * 0.26);
+    const heroFade = Math.max(0, 1 - scrollRatio * 1.15);
+    const blueBand = Math.max(0, 1 - Math.max(0, ny - 0.16 + flow) / 0.72);
+    const mistStrength = blueBand * (0.14 + 0.86 * heroFade);
+
+    // 浅色流动微雾（冰蓝 / 淡丁香 / 薄荷冰青 / 柔樱雾，极轻盈 5%~11% 波动）
+    const cloudDrift = 0.5 + 0.5 * Math.sin(nx * 5.2 + Math.cos(ny * 4.1 - t * 0.42) * 0.9 + t * 0.32)
+      * Math.cos(ny * 4.6 + Math.sin(nx * 3.7 + t * 0.35) * 0.8 - t * 0.24);
+    const tintPhase = Math.max(0, Math.min(1, 0.22 + 0.48 * (1 - mistStrength) + 0.18 * (cloudDrift - 0.5)));
+    const [br, bg, bb] = samplePastelStops(tintPhase);
+    const grainTintR = 232 + 12 * Math.sin(nx * 6.4 + t * 0.38);
+    const grainTintG = 240 + 10 * Math.cos(ny * 5.8 - t * 0.32);
+    const grainTintB = 254;
+    const baseDrift = cloudDrift * (0.045 + 0.035 * (1 - heroFade));
+
+    const r0 = 255 + (grainTintR - 255) * baseDrift;
+    const g0 = 255 + (grainTintG - 255) * baseDrift;
+    const b0 = 255 + (grainTintB - 255) * baseDrift;
+    const mix = Math.min(1, mistStrength * 0.92);
+    const r = r0 + (br - r0) * mix;
+    const g = g0 + (bg - g0) * mix;
+    const b = b0 + (bb - b0) * mix;
+    return [r, g, b, mistStrength];
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
+
   const pixelField = document.querySelector("#pixel-field");
+  const themeToggle = document.querySelector("#theme-toggle");
+  function applyTheme(mode) {
+    const isDark = mode === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.innerHTML = isDark ? "☀️ DAY <span>天幕</span>" : "🌙 NIGHT <span>极光</span>";
+    }
+    try {
+      localStorage.setItem("yue_theme", isDark ? "dark" : "light");
+    } catch (_) {}
+  }
+  try {
+    const savedTheme = localStorage.getItem("yue_theme");
+    if (savedTheme === "dark") applyTheme("dark");
+  } catch (_) {}
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+  }
+
   const pauseMotion = document.querySelector("#pause-motion");
 
   if (hero && pixelField && pauseMotion) {
-    const fieldContext = pixelField.getContext("2d", { alpha: false });
+    const fieldContext = pixelField.getContext("2d", { alpha: true });
+    const fluidCanvas = document.createElement("canvas");
+    const fluidCtx = fluidCanvas.getContext("2d", { alpha: true });
+    const BUF_W = 224;
+    const BUF_H = 136;
+    fluidCanvas.width = BUF_W;
+    fluidCanvas.height = BUF_H;
+    const fluidImg = fluidCtx.createImageData(BUF_W, BUF_H);
+    const fluidData = fluidImg.data;
+
     let fieldWidth = 1;
     let fieldHeight = 1;
     let fieldDpr = 1;
@@ -41,57 +172,217 @@
     let fieldLastTime = 0;
     let fieldVisible = true;
     let fieldPaused = false;
-    let fieldPausedByMode = false;
-    const fieldMouse = { x: -9999, y: -9999, active: false };
-    const FIELD_BG = "#e9e9e9";
-    const FIELD_FG = "#19191b";
-    const FIELD_ACCENT = "#e52879";
-    const FIELD_GRAY = "#777779";
+    const fieldMouse = { x: 0.65, y: 0.45, active: false };
+    const smoothMouse = { x: 0.65, y: 0.45, vx: 0, vy: 0, strength: 0 };
     const fieldStep = 8;
-    const fieldNoise = (x, y, time) => Math.sin(x * 7.4 + time * 0.55) * 0.14 +
-      Math.sin(x * 17 - time * 0.9) * 0.075 +
-      Math.cos(x * 11 + y * 10 + time * 0.5) * 0.05;
+
+    /* 使用与全局光标同步的海浪几何函数 */
+    const fieldNoise = heroWaveNoise;
+
+    /* 纯净冷调光学全息色谱（彻底去掉橙黄色调，避免高亮闪烁与发脏） */
+    const PRISM_STOPS = [
+      [112, 244, 240], // 冰川透青
+      [88, 182, 255],  // 澄澈天蓝
+      [104, 122, 255], // 极光钴蓝
+      [194, 114, 255], // 兰花紫罗兰
+      [255, 112, 184], // 柔樱镭射粉
+      [238, 244, 255], // 珠光冷白（经珠光白柔和过渡，绝无橙黄）
+      [112, 244, 240],
+    ];
+    const PIXEL_PALETTE = [
+      "#70f4f0", // 冰青
+      "#5cb8ff", // 天蓝
+      "#788aff", // 钴蓝
+      "#c274ff", // 兰花紫
+      "#ff74b8", // 柔樱粉
+      "#f2f6ff", // 晶白点
+    ];
+
+    function sampleStops(stops, t) {
+      const wrapped = ((t % 1) + 1) % 1;
+      const scaled = wrapped * (stops.length - 1);
+      const idx = Math.floor(scaled);
+      const frac = scaled - idx;
+      const a = stops[idx];
+      const b = stops[idx + 1];
+      return [
+        a[0] + (b[0] - a[0]) * frac,
+        a[1] + (b[1] - a[1]) * frac,
+        a[2] + (b[2] - a[2]) * frac,
+      ];
+    }
 
     function drawPixelField() {
-      fieldContext.fillStyle = FIELD_BG;
-      fieldContext.fillRect(0, 0, fieldWidth, fieldHeight);
+      const aspect = fieldWidth / Math.max(1, fieldHeight);
+      const targetS = fieldMouse.active ? 1 : 0;
+      smoothMouse.strength += (targetS - smoothMouse.strength) * 0.14;
+      if (fieldMouse.active) {
+        const nx = smoothMouse.x + (fieldMouse.x - smoothMouse.x) * 0.18;
+        const ny = smoothMouse.y + (fieldMouse.y - smoothMouse.y) * 0.18;
+        smoothMouse.vx = nx - smoothMouse.x;
+        smoothMouse.vy = ny - smoothMouse.y;
+        smoothMouse.x = nx;
+        smoothMouse.y = ny;
+      } else {
+        smoothMouse.vx *= 0.85;
+        smoothMouse.vy *= 0.85;
+      }
+
+      const t = fieldPhase;
+      const mx = smoothMouse.x;
+      const my = smoothMouse.y;
+      const ms = smoothMouse.strength;
+
+      heroWaveState.phase = t;
+      heroWaveState.mouseX = mx;
+      heroWaveState.mouseY = my;
+      heroWaveState.vx = smoothMouse.vx;
+      heroWaveState.vy = smoothMouse.vy;
+      heroWaveState.strength = ms;
+      heroWaveState.width = fieldWidth;
+      heroWaveState.height = fieldHeight;
+
+      /* 第 1 层：加宽海浪 + 深黑蓝波谷向下平顺渐变为浅蓝雾调，再自然淡入全局纯白底 */
+      let ptr = 0;
+      for (let py = 0; py < BUF_H; py += 1) {
+        const ny = py / (BUF_H - 1);
+        for (let px = 0; px < BUF_W; px += 1) {
+          const nx = px / (BUF_W - 1);
+
+          const { waveY, widthScale, waveSurge } = evalHeroWaveSample(nx, ny);
+          const signed = ny - waveY;
+          const signedW = signed / widthScale;
+
+          // 上空设为透明，透出柔和的大气蓝紫粉渐变天幕，不再出现生硬纯白割裂
+          let r = 244;
+          let g = 247;
+          let b = 255;
+
+          // 柔化暗色核心避免“大虫子”既视感，转为通透珍珠蓝紫丝绸流体浪丘 + 柔和向下淡出
+          const upperHalo = Math.exp(-((signedW + 0.058) ** 2) / 0.0155) * 0.62;
+          const ridgeBand = smoothstep(-0.052, 0.042, signedW);
+          const bottomFade = smoothstep(0.76, 0.98, ny);
+          const darkFade = smoothstep(0.095, 0.245, signedW);
+          const waveDissolve = Math.max(smoothstep(0.26, 0.54, signedW), bottomFade);
+
+          // 1) 轻盈深钴蓝浪芯（比之前大幅柔化，带珍珠折射感而非沉重黑条）
+          const darkCore = ridgeBand * (1 - darkFade) * (1 - bottomFade) * 0.68;
+          if (darkCore > 0.005) {
+            r = r + (46 - r) * darkCore;
+            g = g + (68 - g) * darkCore;
+            b = b + (146 - b) * darkCore;
+          }
+
+          // 2) 浪腹下缘向澄澈冰蓝与柔粉云雾过渡
+          const blueWake = ridgeBand * smoothstep(0.075, 0.22, signedW) * (1 - waveDissolve);
+          if (blueWake > 0.005) {
+            const skyProgress = smoothstep(0.08, 0.44, signedW);
+            const wr = 112 + (226 - 112) * skyProgress;
+            const wg = 172 + (240 - 172) * skyProgress;
+            const wb = 248 + (255 - 248) * skyProgress;
+            r = r + (wr - r) * blueWake * 0.88;
+            g = g + (wg - g) * blueWake * 0.88;
+            b = b + (wb - b) * blueWake * 0.88;
+          }
+
+          // 3) 浪尖上方晕染的彩色雾光过渡带
+          const haloStrength = upperHalo * (1 - ridgeBand * 0.48) * (1 - waveDissolve);
+          if (haloStrength > 0.005) {
+            const haloPhase = nx * 1.15 - t * 0.22 - 0.08;
+            const [hr, hg, hb] = sampleStops(PRISM_STOPS, haloPhase);
+            r = r + (hr * 0.74 + 246 * 0.26 - r) * haloStrength * 0.62;
+            g = g + (hg * 0.74 + 248 * 0.26 - g) * haloStrength * 0.62;
+            b = b + (hb * 0.74 + 255 * 0.26 - b) * haloStrength * 0.62;
+          }
+
+          // 4) 丝绸全息虹彩浪脊，受光标扰动处同步激发更明显的流光涌动
+          const crestBand = Math.exp(-((signedW + 0.006) ** 2) / 0.0115);
+          const upperColorGlow = Math.exp(-((signedW + 0.048) ** 2) / 0.0095) * 0.62 * (1 - bottomFade);
+          const lowerGlow = Math.exp(-((signedW - 0.068) ** 2) / 0.011) * 0.36 * (1 - darkFade * 0.7) * (1 - waveDissolve);
+          const surgeGlow = Math.min(0.32, waveSurge * 0.26) * crestBand;
+          const laserLum = Math.min(1, crestBand * 0.90 + upperColorGlow * 0.70 + lowerGlow + surgeGlow) * (1 - bottomFade);
+          if (laserLum > 0.01) {
+            const prismPhase = nx * 1.15 - t * 0.22 + signedW * 2.2 + waveSurge * 0.24 + 0.12 * Math.sin(nx * 5 + t * 0.6);
+            const [pr, pg, pb] = sampleStops(PRISM_STOPS, prismPhase);
+            const pearl = Math.pow(crestBand, 2.0) * 0.36;
+            const lr = pr + (255 - pr) * pearl;
+            const lg = pg + (254 - pg) * pearl;
+            const lb = pb + (255 - pb) * pearl;
+            const screenStrength = 0.56 + 0.28 * darkCore;
+            const sr = 255 - (255 - r) * (1 - (lr / 255) * laserLum * screenStrength);
+            const sg = 255 - (255 - g) * (1 - (lg / 255) * laserLum * screenStrength);
+            const sb = 255 - (255 - b) * (1 - (lb / 255) * laserLum * screenStrength);
+            const tintedR = r + (lr - r) * (1 - darkCore * 0.55) * laserLum * 0.58;
+            const tintedG = g + (lg - g) * (1 - darkCore * 0.55) * laserLum * 0.58;
+            const tintedB = b + (lb - b) * (1 - darkCore * 0.55) * laserLum * 0.58;
+            r = sr * (0.42 + 0.58 * darkCore) + tintedR * (0.58 * (1 - darkCore));
+            g = sg * (0.42 + 0.58 * darkCore) + tintedG * (0.58 * (1 - darkCore));
+            b = sb * (0.42 + 0.58 * darkCore) + tintedB * (0.58 * (1 - darkCore));
+          }
+
+          // 透明融合：仅在有浪体/云雾处显色，上空透明透出大气渐变背景
+          const presence = Math.max(darkCore * 1.15, blueWake * 0.92, haloStrength * 0.85, laserLum * 0.92);
+          const alpha = Math.min(1, presence) * (1 - waveDissolve);
+
+          fluidData[ptr] = r > 255 ? 255 : r < 0 ? 0 : r;
+          fluidData[ptr + 1] = g > 255 ? 255 : g < 0 ? 0 : g;
+          fluidData[ptr + 2] = b > 255 ? 255 : b < 0 ? 0 : b;
+          fluidData[ptr + 3] = Math.round(Math.max(0, Math.min(1, alpha)) * 255);
+          ptr += 4;
+        }
+      }
+
+      fluidCtx.putImageData(fluidImg, 0, 0);
+      fieldContext.clearRect(0, 0, fieldWidth, fieldHeight);
+      fieldContext.imageSmoothingEnabled = true;
+      fieldContext.imageSmoothingQuality = "high";
+      fieldContext.drawImage(fluidCanvas, 0, 0, fieldWidth, fieldHeight);
+
+      /* 第 2 层：浪脊点彩像素 + 细腻 ASCII 字符场（参考图 3 字符点阵空气感） */
+      const ASCII_GLYPHS = ["+", ":", "·", "0", "1", "/"];
       const columns = Math.ceil(fieldWidth / fieldStep);
       const rows = Math.ceil(fieldHeight / fieldStep);
 
       for (let row = 0; row < rows; row += 1) {
         const y = row * fieldStep;
-        const normalizedY = y / fieldHeight;
+        const ny = y / fieldHeight;
         for (let column = 0; column < columns; column += 1) {
           const x = column * fieldStep;
-          const normalizedX = x / fieldWidth;
-          let field = normalizedY - (0.56 + fieldNoise(normalizedX, normalizedY, fieldPhase));
+          const nx = x / fieldWidth;
 
-          if (fieldMouse.active) {
-            const distanceSquared = (x - fieldMouse.x) ** 2 + (y - fieldMouse.y) ** 2;
-            field -= 0.15 * Math.exp(-distanceSquared / 14500) *
-              Math.sin(Math.sqrt(distanceSquared) * 0.045 - fieldPhase * 2);
-          }
+          const { waveY, widthScale, waveSurge } = evalHeroWaveSample(nx, ny);
+          const signed = ny - waveY;
+          const signedW = signed / widthScale;
+          const nearWave = signedW > -0.18 && signedW < 0.24 && ny < 0.92;
+          if (!nearWave) continue;
 
-          const jitter = 0.018 * Math.sin(column * 3.73 + row * 4.12 + fieldPhase) *
-            Math.cos(row * 1.39 - column * 0.69);
+          const randomBase = Math.sin(column * 127.1 + row * 311.7) * 43758.5453;
+          const random = randomBase - Math.floor(randomBase);
+          const pulse = 0.5 + 0.5 * Math.sin(t * 2.2 + column * 0.45 - row * 0.33 + random * 6.28);
 
-          if (field + jitter > 0) {
-            fieldContext.fillStyle = FIELD_FG;
-            fieldContext.fillRect(x, y, fieldStep + 0.2, fieldStep + 0.2);
-          } else if (Math.abs(field) < 0.065) {
-            const randomBase = Math.sin(column * 127.1 + row * 311.7) * 43758.5453;
-            const random = randomBase - Math.floor(randomBase);
-            if (random > 0.7) {
-              fieldContext.fillStyle = random > 0.91 ? FIELD_ACCENT : FIELD_GRAY;
-              fieldContext.fillRect(x + 1, y + 1, fieldStep - 2, fieldStep - 2);
-            } else if (random < 0.17) {
-              fieldContext.fillStyle = FIELD_GRAY;
-              fieldContext.font = "6px monospace";
-              fieldContext.fillText(random < 0.08 ? "0" : "1", x + 1, y + 6);
-            }
+          const bandStrength = Math.max(0, 1 - Math.abs(signedW - 0.01) / 0.19);
+          const surgeScatter = Math.min(0.24, waveSurge * 0.22);
+          if (random > 0.91 - bandStrength * 0.40 - surgeScatter) {
+            const pIdx = Math.floor(((nx * 1.4 - t * 0.22 + waveSurge * 0.25 + random * 0.65) % 1 + 1) % 1 * PIXEL_PALETTE.length);
+            const size = (bandStrength > 0.55 || waveSurge > 0.45) && random > 0.84 ? fieldStep - 2 : (pulse > 0.62 ? 4 : 2.5);
+            fieldContext.globalAlpha = Math.min(0.92, 0.30 + bandStrength * 0.52 + waveSurge * 0.16);
+            fieldContext.fillStyle = signedW < -0.07 && random < 0.78 ? "#7a8ec8" : PIXEL_PALETTE[pIdx];
+            fieldContext.fillRect(
+              x + (fieldStep - size) * 0.5,
+              y + (fieldStep - size) * 0.5,
+              size,
+              size,
+            );
+          } else if (signedW < 0.04 && signedW > -0.15 && random < 0.14) {
+            fieldContext.globalAlpha = 0.42 * bandStrength;
+            fieldContext.fillStyle = "#5c6c9a";
+            fieldContext.font = "8px monospace";
+            const gIdx = Math.floor(random * 100) % ASCII_GLYPHS.length;
+            fieldContext.fillText(ASCII_GLYPHS[gIdx], x + 1, y + 6);
           }
         }
       }
+      fieldContext.globalAlpha = 1;
     }
 
     function resizePixelField() {
@@ -107,9 +398,9 @@
 
     function animatePixelField(timestamp) {
       fieldFrame = 0;
-      if (!fieldVisible || fieldPaused || fieldPausedByMode || reducedMotion.matches) return;
+      if (!fieldVisible || fieldPaused || reducedMotion.matches) return;
       if (timestamp - fieldLastTime >= 33) {
-        fieldPhase += Math.min((timestamp - fieldLastTime) / 1000, 0.06) * 0.39;
+        fieldPhase += Math.min((timestamp - fieldLastTime) / 1000, 0.06) * 0.44;
         fieldLastTime = timestamp;
         drawPixelField();
       }
@@ -119,7 +410,7 @@
     function updatePixelField() {
       cancelAnimationFrame(fieldFrame);
       fieldFrame = 0;
-      if (fieldVisible && !fieldPaused && !fieldPausedByMode && !reducedMotion.matches) {
+      if (fieldVisible && !fieldPaused && !reducedMotion.matches) {
         fieldLastTime = performance.now();
         fieldFrame = requestAnimationFrame(animatePixelField);
       } else {
@@ -127,15 +418,19 @@
       }
     }
 
-    hero.addEventListener("pointermove", (event) => {
-      if (gameModeActive) return;
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
       const bounds = hero.getBoundingClientRect();
-      fieldMouse.x = event.clientX - bounds.left;
-      fieldMouse.y = event.clientY - bounds.top;
-      fieldMouse.active = true;
+      if (bounds.bottom <= -140 || bounds.top >= window.innerHeight + 140) {
+        fieldMouse.active = false;
+        return;
+      }
+      fieldMouse.x = (event.clientX - bounds.left) / Math.max(1, bounds.width);
+      fieldMouse.y = (event.clientY - bounds.top) / Math.max(1, bounds.height);
+      fieldMouse.active = event.clientY <= bounds.bottom + 120;
       if (fieldPaused || reducedMotion.matches) drawPixelField();
-    });
-    hero.addEventListener("pointerleave", () => {
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => {
       fieldMouse.active = false;
       if (fieldPaused || reducedMotion.matches) drawPixelField();
     });
@@ -161,16 +456,10 @@
     });
 
     pixelFieldController = {
-      setGameMode(active) {
-        fieldPausedByMode = active;
-        fieldMouse.active = false;
-        updatePixelField();
-      },
       getSnapshot() {
         return {
           visible: fieldVisible,
           paused: fieldPaused,
-          pausedByMode: fieldPausedByMode,
           phase: fieldPhase,
           mouseActive: fieldMouse.active,
           step: fieldStep,
@@ -181,6 +470,42 @@
     resizePixelField();
     updatePixelField();
     window.__YUE_FIELD__ = pixelFieldController;
+
+    /* 向全站共享光标引擎提供海浪接近度（触发放大）与深浪暗度（反转白核） */
+    window.__YUE_CURSOR_ORB__?.setHeroWaveEvaluator((clientX, clientY, needProximity, orbMaxRadius = 0) => {
+      const heroBounds = hero.getBoundingClientRect();
+      if (needProximity) {
+        if (heroBounds.bottom <= 0 || heroBounds.top >= window.innerHeight) return { proximity: 0 };
+        const hw = Math.max(1, heroBounds.width);
+        const hh = Math.max(1, heroBounds.height);
+        const nx = Math.max(0, Math.min(1, (clientX - heroBounds.left) / hw));
+        const ny = (clientY - heroBounds.top) / hh;
+        if (ny < -0.05 || ny > 1.05) return { proximity: 0 };
+        const { waveY, widthScale } = evalHeroWaveSample(nx, Math.max(0, Math.min(1, ny)));
+        const signedW = (ny - waveY) / widthScale;
+        const aboveFade = smoothstep(-0.26, -0.06, signedW);
+        const belowFade = 1 - smoothstep(0.24, 0.44, signedW);
+        const bottomClip = 1 - smoothstep(0.86, 1.0, ny);
+        return { proximity: aboveFade * belowFade * bottomClip };
+      }
+
+      if (heroBounds.bottom <= clientY - orbMaxRadius || heroBounds.top >= clientY + orbMaxRadius) return null;
+      const hw = Math.max(1, heroBounds.width);
+      const hh = Math.max(1, heroBounds.height);
+      return {
+        evalDarkness(px, py) {
+          if (py < heroBounds.top || py > heroBounds.bottom) return 0;
+          const nx = Math.max(0, Math.min(1, (px - heroBounds.left) / hw));
+          const ny = Math.max(0, Math.min(1, (py - heroBounds.top) / hh));
+          const { waveY, widthScale } = evalHeroWaveSample(nx, ny);
+          const signedW = (ny - waveY) / widthScale;
+          const ridgeBand = smoothstep(-0.044, 0.036, signedW);
+          const bottomFade = smoothstep(0.80, 0.99, ny);
+          const darkFade = smoothstep(0.115, 0.245, signedW);
+          return ridgeBand * (1 - darkFade) * (1 - bottomFade) * 0.98;
+        },
+      };
+    });
   }
 
   const archiveSurface = document.querySelector(".archive-surface");
@@ -188,7 +513,16 @@
   const archiveField = document.querySelector("#archive-field");
 
   if (archiveSurface && archiveFieldLayer && archiveField) {
-    const archiveContext = archiveField.getContext("2d");
+    const archiveContext = archiveField.getContext("2d", { alpha: true });
+    const arcCanvas = document.createElement("canvas");
+    const arcCtx = arcCanvas.getContext("2d", { alpha: false });
+    const ARC_W = 192;
+    const ARC_H = 112;
+    arcCanvas.width = ARC_W;
+    arcCanvas.height = ARC_H;
+    const arcImg = arcCtx.createImageData(ARC_W, ARC_H);
+    const arcData = arcImg.data;
+
     let archiveWidth = 1;
     let archiveHeight = 1;
     let archiveDpr = 1;
@@ -196,41 +530,53 @@
     let archivePhase = 0;
     let archiveLastTime = 0;
     let archiveVisible = false;
-    const archiveStep = 8;
-
-    const archiveNoise = (x, y, time) => Math.sin(x * 7.4 + time * 0.55) * 0.14 +
-      Math.sin(x * 17 - time * 0.9) * 0.075 +
-      Math.cos(x * 11 + y * 10 + time * 0.5) * 0.05;
+    const archiveStep = 9;
+    const NOISE_PALETTE = [
+      "#cfe7ff", // 清透冰蓝噪点
+      "#d5e2ff", // 浅矢车菊蓝
+      "#e2dcff", // 浅丁香紫雾
+      "#f2e2f6", // 极浅粉雾
+      "#cceff2", // 浅冰薄荷青
+      "#b7dcff", // 轻亮天蓝点
+    ];
 
     function drawArchiveField() {
+      const t = archivePhase;
+      /* 保持画布背景完全透明，让底层全屏大气蓝紫柔雾天幕在滚动全页时持续常驻，仅在其上绘制细腻流动有机微噪点 */
       archiveContext.clearRect(0, 0, archiveWidth, archiveHeight);
+
+      /* 浅白底面上细腻流动的浅色有机噪点（随流体包络缓缓明灭漂移，护眼有质感） */
       const columns = Math.ceil(archiveWidth / archiveStep);
       const rows = Math.ceil(archiveHeight / archiveStep);
-
       for (let row = 0; row < rows; row += 1) {
         const y = row * archiveStep;
-        const normalizedY = y / archiveHeight;
+        const ny = y / archiveHeight;
         for (let column = 0; column < columns; column += 1) {
           const x = column * archiveStep;
-          const normalizedX = x / archiveWidth;
-          const edge = Math.abs(normalizedY -
-            (0.52 + archiveNoise(normalizedX, normalizedY, archivePhase) * 0.72));
-          if (edge > 0.15) continue;
+          const nx = x / archiveWidth;
+
+          const cloud = 0.5 + 0.5 * Math.sin(nx * 5.0 + Math.cos(ny * 4.2 - t * 0.42) * 0.9 + t * 0.28)
+            * Math.cos(ny * 4.6 + Math.sin(nx * 3.5 + t * 0.36) * 0.8 - t * 0.22);
 
           const randomBase = Math.sin(column * 127.1 + row * 311.7) * 43758.5453;
           const random = randomBase - Math.floor(randomBase);
-          const edgeStrength = 1 - edge / 0.15;
-          if (random < 0.925 - edgeStrength * 0.05) continue;
+          // 越在漂移噪点云带上，细腻浅色颗粒出现概率略高，其余区域极稀疏点缀
+          const threshold = 0.935 - cloud * 0.075;
+          if (random < threshold) continue;
 
-          const size = random > 0.982 ? 4 : 2;
-          archiveContext.fillStyle = random > 0.994
-            ? "rgba(255,49,155,.12)"
-            : random > 0.965
-              ? "rgba(236,235,229,.07)"
-              : "rgba(236,235,229,.035)";
-          archiveContext.fillRect(x + (archiveStep - size) / 2, y + (archiveStep - size) / 2, size, size);
+          const shimmer = 0.5 + 0.5 * Math.sin(t * 1.4 + random * 18.8 + column * 0.19 - row * 0.23);
+          const fadeVis = 0.16 + 0.34 * shimmer * (0.55 + 0.45 * cloud);
+          const colorIdx = Math.floor(((random * 3.7 + nx * 0.6 + ny * 0.4 + t * 0.08) % 1 + 1) % 1 * NOISE_PALETTE.length);
+          const size = random > 0.986 ? 2.5 : (shimmer > 0.65 ? 2 : 1.5);
+          const jx = (random - 0.5) * 4;
+          const jy = (((random * 17.3) % 1) - 0.5) * 4;
+
+          archiveContext.globalAlpha = fadeVis;
+          archiveContext.fillStyle = NOISE_PALETTE[colorIdx];
+          archiveContext.fillRect(x + jx, y + jy, size, size);
         }
       }
+      archiveContext.globalAlpha = 1;
     }
 
     function resizeArchiveField() {
@@ -247,8 +593,8 @@
     function animateArchiveField(timestamp) {
       archiveFrame = 0;
       if (!archiveVisible || reducedMotion.matches) return;
-      if (timestamp - archiveLastTime >= 50) {
-        archivePhase += Math.min((timestamp - archiveLastTime) / 1000, 0.08) * 0.17;
+      if (timestamp - archiveLastTime >= 40) {
+        archivePhase += Math.min((timestamp - archiveLastTime) / 1000, 0.08) * 0.34;
         archiveLastTime = timestamp;
         drawArchiveField();
       }
@@ -268,11 +614,8 @@
 
     const archiveResizeObserver = new ResizeObserver(resizeArchiveField);
     archiveResizeObserver.observe(archiveFieldLayer);
-    const archiveIntersectionObserver = new IntersectionObserver(([entry]) => {
-      archiveVisible = entry.isIntersecting;
-      updateArchiveField();
-    }, { threshold: 0 });
-    archiveIntersectionObserver.observe(archiveSurface);
+    // 统一背景画布贯通首屏下半区与全页，始终与页面同频呼吸
+    archiveVisible = true;
     reducedMotion.addEventListener("change", updateArchiveField);
     document.addEventListener("visibilitychange", updateArchiveField);
 
@@ -291,998 +634,6 @@
     };
   }
 
-  const pixelTrail = document.querySelector("#pixel-trail");
-  const archiveCursorLayer = document.querySelector(".archive-cursor-layer");
-
-  if (archiveSurface && archiveCursorLayer && pixelTrail) {
-    const trailContext = pixelTrail.getContext("2d");
-    const trailReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const TRAIL_CELL = 4;
-    const TRAIL_RADIUS = 17;
-    const TRAIL_WHITE = "#e9e9e9";
-    const TRAIL_PINK = "#e52879";
-    let trailWidth = 1;
-    let trailHeight = 1;
-    let trailDpr = 1;
-    let trailFrame = 0;
-    let trailVisible = false;
-    let trailActive = false;
-    let trailBlocked = false;
-    let trailLastFrame = 0;
-    let trailVelocity = 0;
-    let trailLastMove = 0;
-    let trailIdleSince = 0;
-    let trailRippleTime = -10000;
-    let trailPointer = { x: 0, y: 0 };
-    let trailCenter = { x: 0, y: 0 };
-    const trailClamp = (value, minimum, maximum) => Math.max(minimum, Math.min(maximum, value));
-
-    function resizePixelTrail() {
-      const bounds = archiveCursorLayer.getBoundingClientRect();
-      trailWidth = Math.max(1, bounds.width);
-      trailHeight = Math.max(1, bounds.height);
-      trailDpr = Math.min(window.devicePixelRatio || 1, 2);
-      pixelTrail.width = Math.round(trailWidth * trailDpr);
-      pixelTrail.height = Math.round(trailHeight * trailDpr);
-      trailContext.setTransform(trailDpr, 0, 0, trailDpr, 0, 0);
-      drawPixelTrail(performance.now());
-    }
-
-    function drawTrailSquare(x, y, size, color, alpha = 1) {
-      trailContext.globalAlpha = alpha;
-      trailContext.fillStyle = color;
-      trailContext.fillRect(
-        Math.round(x / TRAIL_CELL) * TRAIL_CELL,
-        Math.round(y / TRAIL_CELL) * TRAIL_CELL,
-        size,
-        size,
-      );
-    }
-
-    function drawPixelTrail(timestamp) {
-      trailContext.clearRect(0, 0, trailWidth, trailHeight);
-      if (!trailActive || trailBlocked) return;
-      const idle = trailClamp(1 - trailVelocity / 1.4, 0, 1);
-      const slow = trailClamp(1 - trailVelocity / 4, 0, 1);
-      const age = Math.max(0, timestamp - trailIdleSince);
-      const breathe = trailReducedMotion.matches ? 0 : Math.sin(timestamp * 0.003) * idle * 1.7;
-      const centerX = Math.round(trailCenter.x / TRAIL_CELL) * TRAIL_CELL;
-      const centerY = Math.round(trailCenter.y / TRAIL_CELL) * TRAIL_CELL;
-      const radius = TRAIL_RADIUS + breathe;
-
-      for (let row = -6; row <= 6; row += 1) {
-        for (let column = -6; column <= 6; column += 1) {
-          const pixelX = column * TRAIL_CELL;
-          const pixelY = row * TRAIL_CELL;
-          const distance = Math.hypot(pixelX, pixelY);
-          if (distance > radius - 3 && distance < radius + 1.8) {
-            const highlight = column >= 3 && row <= -2;
-            drawTrailSquare(
-              centerX + pixelX,
-              centerY + pixelY,
-              TRAIL_CELL,
-              highlight ? TRAIL_PINK : TRAIL_WHITE,
-              highlight ? 0.93 : 0.84,
-            );
-          }
-        }
-      }
-
-      const blink = !trailReducedMotion.matches && idle > 0.65 &&
-        timestamp % 3900 > 3490 && timestamp % 3900 < 3610;
-      if (blink) {
-        drawTrailSquare(centerX - 8, centerY - 2, 8, TRAIL_WHITE, 0.85);
-        drawTrailSquare(centerX + 4, centerY - 2, 8, TRAIL_WHITE, 0.85);
-      } else {
-        drawTrailSquare(centerX - 8, centerY - 4, TRAIL_CELL, TRAIL_WHITE, 0.92);
-        drawTrailSquare(centerX + 4, centerY - 4, TRAIL_CELL, TRAIL_WHITE, 0.92);
-      }
-      if (slow > 0.7) drawTrailSquare(centerX, centerY + 8, TRAIL_CELL, TRAIL_PINK, 0.7 + 0.2 * idle);
-
-      if (!trailReducedMotion.matches && age > 350 && slow > 0.45) {
-        const angle = timestamp * 0.00115;
-        const orbit = radius + 11 + Math.sin(timestamp * 0.002) * 2;
-        for (let index = 0; index < 3; index += 1) {
-          const theta = angle + index * Math.PI * 2 / 3;
-          drawTrailSquare(
-            centerX + Math.cos(theta) * orbit,
-            centerY + Math.sin(theta) * orbit,
-            TRAIL_CELL,
-            index === 0 ? TRAIL_PINK : TRAIL_WHITE,
-            0.55 * slow,
-          );
-        }
-      }
-
-      if (!trailReducedMotion.matches && age > 950 && timestamp - trailRippleTime > 2850) {
-        trailRippleTime = timestamp;
-      }
-      const rippleAge = timestamp - trailRippleTime;
-      if (!trailReducedMotion.matches && rippleAge >= 0 && rippleAge < 750 && idle > 0.55) {
-        const rippleRadius = radius + 4 + rippleAge * 0.042;
-        const rippleAlpha = (1 - rippleAge / 750) * 0.55 * idle;
-        for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 12) {
-          drawTrailSquare(
-            centerX + Math.cos(angle) * rippleRadius,
-            centerY + Math.sin(angle) * rippleRadius,
-            TRAIL_CELL,
-            TRAIL_WHITE,
-            rippleAlpha,
-          );
-        }
-      }
-      trailContext.globalAlpha = 1;
-    }
-
-    function animatePixelTrail(timestamp) {
-      trailFrame = 0;
-      if (!trailVisible || !trailActive || trailBlocked || trailReducedMotion.matches) return;
-      const delta = Math.min(40, Math.max(8, timestamp - trailLastFrame || 16.7));
-      trailLastFrame = timestamp;
-      const deltaX = trailPointer.x - trailCenter.x;
-      const deltaY = trailPointer.y - trailCenter.y;
-      const mix = 1 - Math.exp(-delta * 0.019);
-      trailCenter.x += deltaX * mix;
-      trailCenter.y += deltaY * mix;
-      trailVelocity *= Math.exp(-delta * 0.009);
-      if (timestamp - trailLastMove > 150) trailVelocity *= 0.92;
-      drawPixelTrail(timestamp);
-      trailFrame = requestAnimationFrame(animatePixelTrail);
-    }
-
-    function startPixelTrail() {
-      if (trailVisible && trailActive && !trailBlocked && !trailReducedMotion.matches && !trailFrame) {
-        trailLastFrame = performance.now();
-        trailFrame = requestAnimationFrame(animatePixelTrail);
-      }
-    }
-
-    function clearPixelTrail() {
-      trailActive = false;
-      cancelAnimationFrame(trailFrame);
-      trailFrame = 0;
-      trailContext.clearRect(0, 0, trailWidth, trailHeight);
-    }
-
-    archiveSurface.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch") return;
-      trailBlocked = event.target instanceof Element && Boolean(event.target.closest(
-        "a, button, input, textarea, select, [role='button']",
-      ));
-      if (trailBlocked) {
-        clearPixelTrail();
-        return;
-      }
-      const bounds = archiveCursorLayer.getBoundingClientRect();
-      const x = event.clientX - bounds.left;
-      const y = event.clientY - bounds.top;
-      const timestamp = performance.now();
-      if (!trailActive) {
-        trailPointer = { x, y };
-        trailCenter = { x, y };
-        trailActive = true;
-        trailLastMove = timestamp;
-        trailIdleSince = timestamp;
-        trailVelocity = 0;
-      } else {
-        const delta = Math.max(10, timestamp - trailLastMove);
-        const measuredVelocity = Math.hypot(x - trailPointer.x, y - trailPointer.y) / delta * 16.7;
-        trailVelocity = trailVelocity * 0.52 + measuredVelocity * 0.48;
-        if (measuredVelocity > 1.2) trailIdleSince = timestamp;
-        trailPointer = { x, y };
-        trailLastMove = timestamp;
-      }
-      if (trailReducedMotion.matches) drawPixelTrail(timestamp);
-      else startPixelTrail();
-    });
-    archiveSurface.addEventListener("pointerleave", clearPixelTrail);
-
-    const trailResizeObserver = new ResizeObserver(resizePixelTrail);
-    trailResizeObserver.observe(archiveCursorLayer);
-    const trailIntersectionObserver = new IntersectionObserver(([entry]) => {
-      trailVisible = entry.isIntersecting && !document.hidden;
-      if (trailVisible) startPixelTrail();
-      else clearPixelTrail();
-    });
-    trailIntersectionObserver.observe(archiveSurface);
-    trailReducedMotion.addEventListener("change", () => {
-      cancelAnimationFrame(trailFrame);
-      trailFrame = 0;
-      drawPixelTrail(performance.now());
-      startPixelTrail();
-    });
-    document.addEventListener("visibilitychange", () => {
-      const bounds = archiveSurface.getBoundingClientRect();
-      trailVisible = !document.hidden && bounds.top < window.innerHeight && bounds.bottom > 0;
-      if (!trailVisible) clearPixelTrail();
-      else startPixelTrail();
-    });
-
-    resizePixelTrail();
-    window.__YUE_PIXEL_TRAIL__ = {
-      getSnapshot() {
-        return {
-          visible: trailVisible,
-          active: trailActive,
-          blocked: trailBlocked,
-          velocity: trailVelocity,
-          center: { ...trailCenter },
-          width: trailWidth,
-          height: trailHeight,
-        };
-      },
-    };
-  }
-
-  const gameStage = document.querySelector("#game-stage");
-  const gameCanvas = document.querySelector("#snake-game");
-  const gameOverlay = document.querySelector("#game-overlay");
-  const gameMessage = document.querySelector("#game-message");
-  const gameHelp = document.querySelector("#game-help");
-  const overlayCode = document.querySelector(".overlay-code");
-  const gameStart = document.querySelector("#game-start");
-  const gamePrimary = document.querySelector("#game-primary");
-  const gameToggle = document.querySelector("#game-toggle");
-  const gameRestart = document.querySelector("#game-restart");
-  const gameStatus = document.querySelector("#game-status");
-  const gameCoordinates = document.querySelector("#game-coordinates");
-  const playerScoreElement = document.querySelector("#player-score");
-  const agentScoreElement = document.querySelector("#agent-score");
-  const roundTimeElement = document.querySelector("#round-time");
-  const bestScoreElement = document.querySelector("#best-score");
-  const difficultyButtons = [...document.querySelectorAll("[data-difficulty]")];
-  let gameController = null;
-
-  if (gameStage && gameCanvas) {
-    const context = gameCanvas.getContext("2d", { alpha: false });
-    const colors = {
-      background: "#0b0b0d",
-      field: "#111114",
-      grid: "#202024",
-      star: "#85858d",
-      text: "#ecebe5",
-      muted: "#85858d",
-      accent: "#ff319b",
-    };
-    const difficultyProfiles = {
-      easy: {
-        label: "轻松",
-        playerInterval: 128,
-        agentInterval: 148,
-        thinkEvery: 4,
-        suboptimalChance: 0.52,
-        pursuitWeight: 1.05,
-        spaceWeight: 2.45,
-      },
-      normal: {
-        label: "普通",
-        playerInterval: 124,
-        agentInterval: 132,
-        thinkEvery: 2,
-        suboptimalChance: 0.26,
-        pursuitWeight: 1.55,
-        spaceWeight: 2.8,
-      },
-      challenge: {
-        label: "挑战",
-        playerInterval: 120,
-        agentInterval: 120,
-        thinkEvery: 1,
-        suboptimalChance: 0.08,
-        pursuitWeight: 2.05,
-        spaceWeight: 3.1,
-      },
-    };
-    const ROUND_MS = 60000;
-    const RESET_FREEZE_MS = 620;
-    const directions = {
-      up: { x: 0, y: -1 },
-      down: { x: 0, y: 1 },
-      left: { x: -1, y: 0 },
-      right: { x: 1, y: 0 },
-    };
-    const directionList = Object.values(directions);
-
-    let width = 1;
-    let height = 1;
-    let pixelRatio = 1;
-    let columns = 34;
-    let rows = 20;
-    let cell = 20;
-    let boardX = 0;
-    let boardY = 0;
-    let boardWidth = 1;
-    let boardHeight = 1;
-    let stars = [];
-    let player = [];
-    let agent = [];
-    let food = { x: 0, y: 0 };
-    let particles = [];
-    let playerDirection = { ...directions.right };
-    let queuedDirection = { ...directions.right };
-    let agentDirection = { ...directions.left };
-    let playerScore = 0;
-    let agentScore = 0;
-    let difficulty = "easy";
-    let gameState = "ready";
-    let inView = true;
-    let frameId = 0;
-    let resizeFrame = 0;
-    let lastRender = 0;
-    let lastPlayerMove = 0;
-    let lastAgentMove = 0;
-    let agentThinkCounter = 0;
-    let roundEndTime = 0;
-    let remainingMs = ROUND_MS;
-    let resetUntil = 0;
-    let feedbackText = "";
-    let feedbackUntil = 0;
-
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-    const seeded = (x, y) => {
-      const value = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
-      return value - Math.floor(value);
-    };
-    const samePoint = (a, b) => a.x === b.x && a.y === b.y;
-    const opposite = (a, b) => a.x + b.x === 0 && a.y + b.y === 0;
-    const wrapPoint = (point) => ({
-      x: (point.x + columns) % columns,
-      y: (point.y + rows) % rows,
-    });
-    const formatScore = (score) => String(score).padStart(2, "0");
-
-    function readBestScores() {
-      try {
-        return JSON.parse(window.localStorage.getItem("yue-snake-best-v42") || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function showBestScore() {
-      const best = readBestScores()[difficulty];
-      bestScoreElement.textContent = best ? `${formatScore(best.score)} / ${best.margin >= 0 ? "+" : ""}${best.margin}` : "—";
-    }
-
-    function saveBestScore() {
-      const records = readBestScores();
-      const result = { score: playerScore, margin: playerScore - agentScore };
-      const previous = records[difficulty];
-      if (!previous || result.score > previous.score || (result.score === previous.score && result.margin > previous.margin)) {
-        records[difficulty] = result;
-        try {
-          window.localStorage.setItem("yue-snake-best-v42", JSON.stringify(records));
-        } catch {
-          return;
-        }
-      }
-      showBestScore();
-    }
-
-    function updateHud(now = performance.now()) {
-      playerScoreElement.textContent = formatScore(playerScore);
-      agentScoreElement.textContent = formatScore(agentScore);
-      const head = player[0] || { x: 0, y: 0 };
-      gameCoordinates.textContent = `横 ${String(head.x).padStart(2, "0")} / 纵 ${String(head.y).padStart(2, "0")}`;
-      const milliseconds = gameState === "playing" ? Math.max(0, roundEndTime - now) : remainingMs;
-      roundTimeElement.textContent = String(Math.ceil(milliseconds / 1000)).padStart(2, "0");
-    }
-
-    function generateStars() {
-      const total = width < 640 ? 24 : 44;
-      stars = Array.from({ length: total }, (_, index) => ({
-        x: seeded(index + 7, index * 0.41 + 2) * width,
-        y: seeded(index * 0.73 + 3, index + 11) * height,
-        size: index % 13 === 0 ? 2 : 1,
-        phase: seeded(index + 19, index + 31) * Math.PI * 2,
-      }));
-    }
-
-    function occupied(point) {
-      return player.some((segment) => samePoint(segment, point)) ||
-        agent.some((segment) => samePoint(segment, point));
-    }
-
-    function spawnFood() {
-      const maxAttempts = columns * rows;
-      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-        const candidate = {
-          x: Math.floor(Math.random() * columns),
-          y: Math.floor(Math.random() * rows),
-        };
-        if (!occupied(candidate)) {
-          food = candidate;
-          return;
-        }
-      }
-      food = { x: Math.floor(columns / 2), y: Math.floor(rows / 2) };
-    }
-
-    function resetPositions(keepFood = false) {
-      const middleY = Math.floor(rows / 2);
-      const playerX = Math.max(5, Math.floor(columns * 0.22));
-      const agentX = Math.min(columns - 6, Math.floor(columns * 0.78));
-      player = [0, 1, 2, 3].map((offset) => ({ x: playerX - offset, y: middleY + 2 }));
-      agent = [0, 1, 2, 3].map((offset) => ({ x: agentX + offset, y: middleY - 2 }));
-      playerDirection = { ...directions.right };
-      queuedDirection = { ...directions.right };
-      agentDirection = { ...directions.left };
-      agentThinkCounter = 0;
-      if (!keepFood || occupied(food)) spawnFood();
-      updateHud();
-    }
-
-    function buildBoard() {
-      const bounds = gameStage.getBoundingClientRect();
-      width = Math.max(1, bounds.width);
-      height = Math.max(1, bounds.height);
-      const compact = width < 640 || coarsePointer.matches;
-      pixelRatio = Math.min(window.devicePixelRatio || 1, compact ? 1.5 : 2);
-      gameCanvas.width = Math.round(width * pixelRatio);
-      gameCanvas.height = Math.round(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      columns = compact ? 24 : width > 1050 ? 42 : 36;
-      cell = Math.max(8, Math.floor(width / columns));
-      rows = clamp(Math.floor(height / cell), compact ? 18 : 19, compact ? 26 : 28);
-      cell = Math.floor(Math.min(width / columns, height / rows));
-      boardWidth = cell * columns;
-      boardHeight = cell * rows;
-      boardX = Math.floor((width - boardWidth) / 2);
-      boardY = Math.floor((height - boardHeight) / 2);
-      generateStars();
-      resetPositions();
-      render(performance.now());
-      startLoop();
-    }
-
-    function nextPoint(head, direction) {
-      return wrapPoint({ x: head.x + direction.x, y: head.y + direction.y });
-    }
-
-    function hitsBody(point, body, ignoreTail = true) {
-      const segments = ignoreTail ? body.slice(0, -1) : body;
-      return segments.some((segment) => samePoint(segment, point));
-    }
-
-    function openSpaceScore(point, ownBody, otherBody) {
-      return directionList.reduce((score, direction) => {
-        const neighbor = nextPoint(point, direction);
-        const blocked = hitsBody(neighbor, ownBody, false) || hitsBody(neighbor, otherBody, false);
-        return score + (blocked ? 0 : 1);
-      }, 0);
-    }
-
-    function torusDistance(point, target) {
-      const deltaX = Math.min(Math.abs(point.x - target.x), columns - Math.abs(point.x - target.x));
-      const deltaY = Math.min(Math.abs(point.y - target.y), rows - Math.abs(point.y - target.y));
-      return deltaX + deltaY;
-    }
-
-    function chooseAgentDirection() {
-      const profile = difficultyProfiles[difficulty];
-      const candidates = directionList
-        .filter((direction) => !opposite(direction, agentDirection))
-        .map((direction) => {
-          const point = nextPoint(agent[0], direction);
-          const blocked = hitsBody(point, agent) || hitsBody(point, player, false);
-          const score = -torusDistance(point, food) * profile.pursuitWeight +
-            openSpaceScore(point, agent, player) * profile.spaceWeight +
-            (samePoint(direction, agentDirection) ? 0.6 : 0) +
-            (Math.random() - 0.5) * 1.4;
-          return { direction, blocked, score };
-        })
-        .filter((candidate) => !candidate.blocked)
-        .sort((a, b) => b.score - a.score);
-
-      if (!candidates.length) return { ...agentDirection };
-
-      agentThinkCounter += 1;
-      const currentSafe = candidates.find((candidate) => samePoint(candidate.direction, agentDirection));
-      if (currentSafe && agentThinkCounter < profile.thinkEvery) return { ...agentDirection };
-
-      agentThinkCounter = 0;
-      let choiceIndex = 0;
-      if (candidates.length > 1 && Math.random() < profile.suboptimalChance) {
-        choiceIndex = Math.min(candidates.length - 1, Math.random() < 0.72 ? 1 : 2);
-      }
-      return { ...candidates[choiceIndex].direction };
-    }
-
-    function burst(point, color, count = 10) {
-      if (reducedMotion.matches) return;
-      for (let index = 0; index < count; index += 1) {
-        const angle = (Math.PI * 2 * index) / count;
-        const speed = 0.35 + (index % 4) * 0.12;
-        particles.push({
-          x: boardX + (point.x + 0.5) * cell,
-          y: boardY + (point.y + 0.5) * cell,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          color,
-        });
-      }
-    }
-
-    function showOverlay(title, help, buttonLabel) {
-      gameMessage.textContent = title;
-      gameHelp.textContent = help;
-      gameStart.textContent = buttonLabel;
-      gameOverlay.classList.remove("is-hidden");
-    }
-
-    function hideOverlay() {
-      gameOverlay.classList.add("is-hidden");
-    }
-
-    function announceFeedback(text, now = performance.now()) {
-      feedbackText = text;
-      feedbackUntil = now + 900;
-    }
-
-    function handleCollision(who, now) {
-      if (now < resetUntil) return;
-      if (who === "player") {
-        playerScore = Math.max(0, playerScore - 1);
-        announceFeedback("你  -1", now);
-        gameStatus.textContent = "碰撞重置 · 你 -1";
-      } else if (who === "agent") {
-        agentScore = Math.max(0, agentScore - 1);
-        announceFeedback("代理  -1", now);
-        gameStatus.textContent = "Agent 碰撞 · 对手 -1";
-      } else {
-        playerScore = Math.max(0, playerScore - 1);
-        agentScore = Math.max(0, agentScore - 1);
-        announceFeedback("SIGNAL RESET", now);
-        gameStatus.textContent = "信号相撞 · 双方重置";
-      }
-      resetPositions(true);
-      resetUntil = now + RESET_FREEZE_MS;
-      lastPlayerMove = resetUntil;
-      lastAgentMove = resetUntil;
-      updateHud(now);
-    }
-
-    function collectFood(owner, point, now) {
-      if (owner === "player") {
-        playerScore += 1;
-        burst(point, colors.accent, 12);
-        announceFeedback("你  +1", now);
-        gameStatus.textContent = "数据采集 · 你 +1";
-      } else {
-        agentScore += 1;
-        burst(point, colors.text, 8);
-        announceFeedback("代理  +1", now);
-        gameStatus.textContent = "Agent 采集数据";
-      }
-      spawnFood();
-      updateHud(now);
-    }
-
-    function movePlayer(now) {
-      playerDirection = { ...queuedDirection };
-      const next = nextPoint(player[0], playerDirection);
-      const selfCrash = hitsBody(next, player);
-      const agentCrash = hitsBody(next, agent, false);
-      if (selfCrash || agentCrash) {
-        const headOn = samePoint(next, agent[0]);
-        handleCollision(headOn ? "both" : "player", now);
-        return;
-      }
-      player.unshift(next);
-      if (samePoint(next, food)) collectFood("player", next, now);
-      else player.pop();
-    }
-
-    function moveAgent(now) {
-      agentDirection = chooseAgentDirection();
-      const next = nextPoint(agent[0], agentDirection);
-      const selfCrash = hitsBody(next, agent);
-      const playerCrash = hitsBody(next, player, false);
-      if (selfCrash || playerCrash) {
-        const headOn = samePoint(next, player[0]);
-        handleCollision(headOn ? "both" : "agent", now);
-        return;
-      }
-      agent.unshift(next);
-      if (samePoint(next, food)) collectFood("agent", next, now);
-      else agent.pop();
-    }
-
-    function endRound() {
-      gameState = "finished";
-      remainingMs = 0;
-      updateHud();
-      saveBestScore();
-      gameToggle.disabled = true;
-      gameToggle.textContent = "暂停";
-      gamePrimary.textContent = "再来一局";
-      overlayCode.textContent = `本局结束 · ${difficultyProfiles[difficulty].label}难度`;
-      if (playerScore > agentScore) {
-        gameStatus.textContent = "回合结束 · 你获胜";
-        showOverlay("你赢了这一局", `最终比分 ${playerScore} : ${agentScore}。本地最佳成绩已更新。`, "再来一局");
-      } else if (playerScore < agentScore) {
-        gameStatus.textContent = "回合结束 · Agent 获胜";
-        showOverlay("Agent 领先", `最终比分 ${playerScore} : ${agentScore}。轻松模式会降低它的决策频率。`, "快速重开");
-      } else {
-        gameStatus.textContent = "回合结束 · 平局";
-        showOverlay("平局", `双方各得 ${playerScore} 分。再试一次，或继续浏览作品。`, "再来一局");
-      }
-      render(performance.now());
-    }
-
-    function drawDataField(time) {
-      context.fillStyle = colors.background;
-      context.fillRect(0, 0, width, height);
-      context.fillStyle = colors.field;
-      context.fillRect(boardX, boardY, boardWidth, boardHeight);
-      context.strokeStyle = colors.grid;
-      context.lineWidth = 1;
-      for (let x = boardX; x <= boardX + boardWidth; x += cell * 4) {
-        context.beginPath(); context.moveTo(x + 0.5, boardY); context.lineTo(x + 0.5, boardY + boardHeight); context.stroke();
-      }
-      for (let y = boardY; y <= boardY + boardHeight; y += cell * 4) {
-        context.beginPath(); context.moveTo(boardX, y + 0.5); context.lineTo(boardX + boardWidth, y + 0.5); context.stroke();
-      }
-      for (const star of stars) {
-        context.globalAlpha = reducedMotion.matches ? 0.24 : 0.16 + 0.1 * Math.sin(time * 0.001 + star.phase);
-        context.fillStyle = colors.star;
-        context.fillRect(Math.round(star.x), Math.round(star.y), star.size, star.size);
-      }
-      context.globalAlpha = 1;
-    }
-
-    function drawFood(time) {
-      const x = boardX + food.x * cell;
-      const y = boardY + food.y * cell;
-      const inset = Math.max(2, Math.floor(cell * 0.25));
-      const pulse = reducedMotion.matches ? 0 : Math.floor(time / 250) % 2;
-      context.fillStyle = colors.accent;
-      context.fillRect(x + inset, y + inset, cell - inset * 2, cell - inset * 2);
-      if (pulse) {
-        context.strokeStyle = colors.accent;
-        context.strokeRect(x + 1.5, y + 1.5, cell - 3, cell - 3);
-      }
-      context.fillStyle = colors.background;
-      const core = Math.max(2, Math.floor(cell * 0.17));
-      context.fillRect(x + Math.floor((cell - core) / 2), y + Math.floor((cell - core) / 2), core, core);
-    }
-
-    function drawSnake(body, color, isAgent) {
-      body.forEach((segment, index) => {
-        const x = boardX + segment.x * cell;
-        const y = boardY + segment.y * cell;
-        const gap = Math.max(1, Math.floor(cell * 0.14));
-        context.globalAlpha = Math.max(0.34, 1 - index / Math.max(9, body.length * 1.25));
-        context.fillStyle = color;
-        context.fillRect(x + gap, y + gap, cell - gap * 2, cell - gap * 2);
-        if (isAgent && index > 0 && index % 2 === 1) {
-          context.fillStyle = colors.field;
-          const cut = Math.max(2, Math.floor(cell * 0.2));
-          context.fillRect(x + cell - gap - cut, y + gap, cut, cut);
-        }
-        if (index === 0) {
-          const pixel = Math.max(2, Math.floor(cell * 0.16));
-          context.globalAlpha = 1;
-          context.fillStyle = colors.background;
-          if (isAgent) {
-            context.fillRect(x + cell * 0.25, y + cell * 0.3, pixel, pixel);
-            context.fillRect(x + cell * 0.62, y + cell * 0.3, pixel, pixel);
-            context.fillStyle = colors.accent;
-            context.fillRect(x + cell * 0.4, y + cell * 0.65, Math.max(3, cell * 0.22), Math.max(2, cell * 0.09));
-          } else {
-            const eyeX = playerDirection.x > 0 ? .66 : playerDirection.x < 0 ? .25 : .35;
-            const eyeY = playerDirection.y > 0 ? .66 : playerDirection.y < 0 ? .25 : .35;
-            context.fillRect(x + cell * eyeX, y + cell * eyeY, pixel, pixel);
-          }
-        }
-      });
-      context.globalAlpha = 1;
-    }
-
-    function drawParticles() {
-      particles.forEach((particle) => {
-        context.globalAlpha = particle.life;
-        context.fillStyle = particle.color;
-        context.fillRect(Math.round(particle.x), Math.round(particle.y), 3, 3);
-      });
-      context.globalAlpha = 1;
-    }
-
-    function drawFeedback(time) {
-      if (!feedbackText || time > feedbackUntil) return;
-      context.globalAlpha = Math.min(1, (feedbackUntil - time) / 300);
-      context.fillStyle = colors.text;
-      context.font = `600 12px ${getComputedStyle(document.documentElement).getPropertyValue("--font-mono")}`;
-      context.textAlign = "center";
-      context.fillText(feedbackText, width / 2, boardY + 28);
-      context.globalAlpha = 1;
-    }
-
-    function updateParticles() {
-      particles.forEach((particle) => {
-        particle.x += particle.vx * 4;
-        particle.y += particle.vy * 4;
-        particle.life -= 0.055;
-      });
-      particles = particles.filter((particle) => particle.life > 0);
-    }
-
-    function render(time) {
-      drawDataField(time);
-      drawFood(time);
-      drawSnake(player, colors.accent, false);
-      drawSnake(agent, colors.text, true);
-      drawParticles();
-      drawFeedback(time);
-    }
-
-    function shouldLoop() {
-      if (!gameModeActive || !inView || document.hidden) return false;
-      if (gameState === "playing") return true;
-      if (particles.length) return true;
-      return gameState === "ready" && !reducedMotion.matches;
-    }
-
-    function gameLoop(time) {
-      frameId = 0;
-      if (!shouldLoop()) return;
-      const profile = difficultyProfiles[difficulty];
-
-      if (gameState === "playing") {
-        remainingMs = Math.max(0, roundEndTime - time);
-        if (remainingMs <= 0) {
-          endRound();
-        } else if (time >= resetUntil) {
-          if (time - lastPlayerMove >= profile.playerInterval) {
-            lastPlayerMove = time;
-            movePlayer(time);
-          }
-          if (time - lastAgentMove >= profile.agentInterval && time >= resetUntil) {
-            lastAgentMove = time;
-            moveAgent(time);
-          }
-        }
-        updateHud(time);
-      }
-
-      const renderInterval = reducedMotion.matches ? 80 : 32;
-      if (time - lastRender >= renderInterval) {
-        lastRender = time;
-        updateParticles();
-        render(time);
-      }
-      if (shouldLoop()) frameId = requestAnimationFrame(gameLoop);
-    }
-
-    function startLoop() {
-      if (!shouldLoop() || frameId) return;
-      frameId = requestAnimationFrame(gameLoop);
-    }
-
-    function stopLoop() {
-      if (!frameId) return;
-      cancelAnimationFrame(frameId);
-      frameId = 0;
-    }
-
-    function beginRound(resetScores = true) {
-      if (resetScores) {
-        playerScore = 0;
-        agentScore = 0;
-        remainingMs = ROUND_MS;
-        resetPositions();
-      }
-      const now = performance.now();
-      gameState = "playing";
-      roundEndTime = now + remainingMs;
-      lastPlayerMove = now;
-      lastAgentMove = now;
-      resetUntil = 0;
-      gameToggle.disabled = false;
-      gameToggle.textContent = "暂停";
-      gamePrimary.textContent = "进行中";
-      gamePrimary.disabled = true;
-      overlayCode.textContent = `YUE_AGENT · ${difficultyProfiles[difficulty].label}难度`;
-      gameStatus.textContent = `对局进行中 · ${difficultyProfiles[difficulty].label}`;
-      hideOverlay();
-      gameCanvas.focus({ preventScroll: true });
-      updateHud(now);
-      startLoop();
-    }
-
-    function pauseGame(message = "已暂停") {
-      if (gameState !== "playing") return;
-      remainingMs = Math.max(0, roundEndTime - performance.now());
-      gameState = "paused";
-      gameStatus.textContent = message;
-      gameToggle.textContent = "继续";
-      gamePrimary.textContent = "继续";
-      gamePrimary.disabled = false;
-      overlayCode.textContent = `暂停中 · ${difficultyProfiles[difficulty].label}难度`;
-      showOverlay("对局已暂停", "当前比分和剩余时间已保留。", "继续");
-      render(performance.now());
-      stopLoop();
-    }
-
-    function resumeGame() {
-      if (gameState !== "paused") return;
-      beginRound(false);
-    }
-
-    function primaryAction() {
-      if (gameState === "paused") resumeGame();
-      else beginRound(true);
-    }
-
-    function toggleGame() {
-      if (gameState === "playing") pauseGame();
-      else if (gameState === "paused") resumeGame();
-    }
-
-    function restartGame() {
-      beginRound(true);
-      gameStatus.textContent = `已重开 · ${difficultyProfiles[difficulty].label}`;
-    }
-
-    function setDifficulty(nextDifficulty) {
-      if (!difficultyProfiles[nextDifficulty] || nextDifficulty === difficulty) return;
-      difficulty = nextDifficulty;
-      gameState = "ready";
-      playerScore = 0;
-      agentScore = 0;
-      remainingMs = ROUND_MS;
-      resetPositions();
-      stopLoop();
-      difficultyButtons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.difficulty === difficulty));
-      });
-      gameToggle.disabled = true;
-      gameToggle.textContent = "暂停";
-      gamePrimary.disabled = false;
-      gamePrimary.textContent = "开始";
-      overlayCode.textContent = `YUE_AGENT · ${difficultyProfiles[difficulty].label}难度`;
-      gameStatus.textContent = `准备就绪 · ${difficultyProfiles[difficulty].label}`;
-      showOverlay("抢点，别撞墙", "吃到粉色方块加 1 分；撞到身体扣 1 分，然后继续。", "开始对局");
-      showBestScore();
-      render(performance.now());
-      startLoop();
-    }
-
-    function setPlayerDirection(direction) {
-      if (opposite(direction, playerDirection)) return;
-      queuedDirection = { ...direction };
-      if (gameState === "ready" || gameState === "finished") beginRound(true);
-      else if (gameState === "paused") resumeGame();
-    }
-
-    const keyDirections = {
-      ArrowUp: directions.up, w: directions.up, W: directions.up,
-      ArrowDown: directions.down, s: directions.down, S: directions.down,
-      ArrowLeft: directions.left, a: directions.left, A: directions.left,
-      ArrowRight: directions.right, d: directions.right, D: directions.right,
-    };
-
-    window.addEventListener("keydown", (event) => {
-      if (event.target instanceof HTMLInputElement) return;
-      const direction = keyDirections[event.key];
-      if (direction && inView && gameModeActive) {
-        event.preventDefault();
-        setPlayerDirection(direction);
-      } else if ((event.key === "Enter" || event.key === " ") && document.activeElement === gameCanvas) {
-        event.preventDefault();
-        toggleGame();
-      }
-    });
-
-    document.querySelectorAll("[data-direction]").forEach((button) => {
-      button.addEventListener("pointerdown", (event) => {
-        event.preventDefault();
-        setPlayerDirection(directions[button.dataset.direction]);
-      });
-    });
-    difficultyButtons.forEach((button) => {
-      button.addEventListener("click", () => setDifficulty(button.dataset.difficulty));
-    });
-    gameStart.addEventListener("click", primaryAction);
-    gamePrimary.addEventListener("click", primaryAction);
-    gameToggle.addEventListener("click", toggleGame);
-    gameRestart.addEventListener("click", restartGame);
-    gameCanvas.addEventListener("pointerdown", () => gameCanvas.focus({ preventScroll: true }));
-
-    const gameObserver = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-        if (inView) {
-          render(performance.now());
-          startLoop();
-        } else {
-          stopLoop();
-        }
-      },
-      { rootMargin: "80px 0px", threshold: 0 },
-    );
-    gameObserver.observe(gameStage);
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopLoop();
-      else startLoop();
-    });
-    reducedMotion.addEventListener("change", () => {
-      render(performance.now());
-      if (reducedMotion.matches && gameState !== "playing") stopLoop();
-      else startLoop();
-    });
-    const resizeObserver = new ResizeObserver(() => {
-      cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(buildBoard);
-    });
-    resizeObserver.observe(gameStage);
-
-    gameController = {
-      pauseForAgent() {
-        if (gameState === "playing") pauseGame("Ask Yue 已打开 · 对局暂停");
-      },
-      setModeActive(active) {
-        if (!active) {
-          if (gameState === "playing") pauseGame("已退出游戏 · 对局暂停");
-          stopLoop();
-          return;
-        }
-        render(performance.now());
-        startLoop();
-      },
-      getState() {
-        return gameState;
-      },
-    };
-    window.__YUE_GAME__ = {
-      getSnapshot() {
-        return {
-          state: gameState,
-          modeActive: gameModeActive,
-          difficulty,
-          columns,
-          rows,
-          playerScore,
-          agentScore,
-          remainingSeconds: Math.ceil(remainingMs / 1000),
-          playerHead: { ...player[0] },
-          agentHead: { ...agent[0] },
-          playerDirection: { ...playerDirection },
-          player: player.map((segment) => ({ ...segment })),
-          agent: agent.map((segment) => ({ ...segment })),
-          food: { ...food },
-        };
-      },
-    };
-
-    gameToggle.disabled = true;
-    showBestScore();
-    buildBoard();
-  }
-
-  const gameModePanel = document.querySelector("#game-mode");
-  const enterGame = document.querySelector("#enter-game");
-  const exitGame = document.querySelector("#exit-game");
-
-  function setSiteGameMode(active) {
-    if (!hero || !gameModePanel) return;
-    gameModeActive = active;
-    hero.classList.toggle("is-game-mode", active);
-    document.body.classList.toggle("game-mode-active", active);
-    gameModePanel.setAttribute("aria-hidden", String(!active));
-    enterGame?.setAttribute("aria-expanded", String(active));
-    pixelFieldController?.setGameMode(active);
-    gameController?.setModeActive(active);
-    window.requestAnimationFrame(() => {
-      if (active) gameStart?.focus({ preventScroll: true });
-      else enterGame?.focus({ preventScroll: true });
-    });
-  }
-
-  enterGame?.addEventListener("click", () => setSiteGameMode(true));
-  exitGame?.addEventListener("click", () => setSiteGameMode(false));
-  setSiteGameMode(false);
 
   const panel = document.querySelector("#agent-panel");
   const scrim = document.querySelector("#agent-scrim");
@@ -1302,7 +653,6 @@
     if (!panel || !scrim || !fab) return;
     window.clearTimeout(closingTimer);
     lastAgentTrigger = trigger || document.activeElement;
-    gameController?.pauseForAgent();
     panel.hidden = false;
     scrim.hidden = false;
     panel.setAttribute("aria-hidden", "false");
@@ -1330,7 +680,7 @@
     }, reducedMotion.matches ? 0 : 170);
   }
 
-  ["agent-nav", "field-agent", "hero-agent", "contact-agent", "agent-fab"].forEach((id) => {
+  ["agent-nav", "field-agent", "contact-agent", "agent-fab"].forEach((id) => {
     const trigger = document.getElementById(id);
     trigger?.addEventListener("click", () => openAgent(trigger));
   });
@@ -1359,59 +709,213 @@
   });
 
   function answerFor(question) {
+    if (/^(你好|您好|哈喽|嗨|hi|hello|hey|在吗|有人吗)/i.test(question.trim())) {
+      return {
+        text: "你好呀！我是刘樾（Yue）的个人档案导览员。你可以直接问我她的核心项目（如 Wipey 机器人、生成世、络图、镜海 OC 桌宠）、AI 产品经理实习亮点、56 幅原创插画画廊，或者直接点下方链接查看她的一页纸 A4 简历。",
+        href: "resume.html",
+        linkLabel: "查看一页简历 / 导出 PDF ↗",
+      };
+    }
+    if (/你是谁|介绍.*自己|关于.*yue|关于.*刘樾|核心优势|亮点|为什么|适合.*pm|产品经理/i.test(question)) {
+      return {
+        text: "刘樾是清华大学信息艺术设计本硕（本科 GPA 3.94），兼具 AI 产品定义、交互研究与 Vibe Coding 全栈落地能力：既做过 HRI 2026 共同一作具身机器人 Wipey、清华 HCI 实验室 AI 搜索 PolyAI，也独立开发并连续日用 99 天的 AI 效率桌宠，同时运营 1.4w+ 粉小红书账号。",
+        href: "about.html",
+        linkLabel: "查看完整个人档案 ↗",
+      };
+    }
     if (/游戏|snake|贪吃蛇|duel/i.test(question)) {
       return {
         text: "这是 YUE_OS 里的 60 秒像素贪吃蛇。方向键、WASD 或屏幕方向键都能玩；撞了只扣 1 分，不至于一失手就被请出场。",
       };
     }
-    if (/抚弦|古琴|减字|装置/i.test(question)) {
+    if (/天工|赋形|omni|霁月|惊鸿|玉衡|外观设计|人形机器人/i.test(question)) {
       return {
-        text: "《抚弦成字》（2026）是当前作品集中已开放详情的生成交互装置案例，围绕古琴减字谱、演奏动作与实时视觉展开。",
-        href: "case.html#project",
-        linkLabel: "看看这个项目 ↗",
+        text: "《天工赋形 · OMNI 机器人外观设计》基于 1.35 米天工 Omni 小型人形机器人平台，在不改动关节轴心与运动包络的前提下重构视觉比例，并延展出「霁月（亲和陪伴）」「惊鸿（敏捷展示）」「玉衡（东方秩序）」三套场景化产品身份。",
+        href: "case-tiangong.html#project",
+        linkLabel: "查看天工赋形完整案例 ↗",
       };
     }
-    if (/联系|邮箱|邮件|contact/i.test(question)) {
+    if (/wipey|白板|机器人|hri|擦除/i.test(question)) {
       return {
-        text: "可以通过邮箱 yue1586315796@gmail.com 联系 Yue。",
+        text: "Wipey（2026.11）是 HRI 2026 论文共同第一作者项目，Yue 独立完成了全部软硬件原型与中控台实现；在清华 N=20 对照实验中，选择性擦除让续写参与率从 33.3% 提升至 63.6%。",
+        href: "case-wipey.html#project",
+        linkLabel: "查看 Wipey 完整案例 ↗",
+      };
+    }
+    if (/镜海|桌宠|oc|陪伴|番茄钟/i.test(question)) {
+      return {
+        text: "《镜海 OC 桌宠》是 Yue 独立设计与全栈实现的 Electron 本地优先 AI 陪伴与自律效率应用，包含 7 名角色、5 个受控多人房、防刷亲密度数值体系与本地剧情选择器。",
+        href: "case-jinghai.html#project",
+        linkLabel: "查看镜海桌宠案例 ↗",
+      };
+    }
+    if (/络图|morph|教学|平台/i.test(question)) {
+      return {
+        text: "《络图 / MORPH LAB》是学院重点 AI + Design 智能教学与创作平台，Yue 负责全套 UI 视觉规范与部分信息架构，串联双模 AI 入口、知识图谱原子课、AI 编排入课、工具广场与 Remix 社区。",
+        href: "case-morphlab.html#project",
+        linkLabel: "查看络图完整案例 ↗",
+      };
+    }
+    if (/生成世|genworld|剧本|叙事/i.test(question)) {
+      return {
+        text: "《生成世 GEN-WORLD》（2025.08–2026.09）是接近上线的移动端多 Agent AI 互动叙事与社区产品，Yue 主导多轮核心 UI 视觉迭代并参与部分功能策划，覆盖剧情数值联动、回溯卡与 AI 反馈闭环。",
+        href: "case-genworld.html#project",
+        linkLabel: "查看生成世案例 ↗",
+      };
+    }
+    if (/抚弦|古琴|减字|毕设|装置/i.test(question)) {
+      return {
+        text: "《抚弦成字》（2026 清华大学优秀毕业成果）是 Yue 独立完成的古琴减字谱软硬全链路交互装置，融合压电传感、视觉识别、Python、Kontakt 与 Unity 实时视听长卷。",
+        href: "case.html#project",
+        linkLabel: "查看抚弦成字案例 ↗",
+      };
+    }
+    if (/poly|搜索|实验室/i.test(question)) {
+      return {
+        text: "Yue 自 2025.12 起在清华大学人机交互与普适计算实验室担任 PolyAI（AI 搜索工具）交互设计实习生，负责核心交互流程、界面设计与多轮用户测试（项目在研保密，暂不公开界面图）。",
+        href: "about.html",
+        linkLabel: "查看完整实习档案 ↗",
+      };
+    }
+    if (/nava|节律|睡眠|tomo/i.test(question)) {
+      return {
+        text: "《NAVA 智能节律系统》围绕睡眠、运动、专注、情绪四大维度，联动 Apple Watch 同步与 AI 助手 TOMO 输出温和反馈，已完成 Web 与移动端高保真设计。",
+        href: "case-nava.html#project",
+        linkLabel: "查看 NAVA 详情页 ↗",
+      };
+    }
+    if (/tessera|a2ui|职业/i.test(question)) {
+      return {
+        text: "《Tessera Career Lab》是 Yue 独立探索的 A2UI v0.9 生成式界面协议实验原型，验证了四态用户记忆纠偏、组件预算控制与真实 JD 结构化抽取。",
+        href: "case-tessera.html#project",
+        linkLabel: "查看 Tessera 详情页 ↗",
+      };
+    }
+    if (/aigue|吵架|复盘|情绪/i.test(question)) {
+      return {
+        text: "《AIgue 吵架复盘机》用争吵录音时间轴与“情绪 Mood + 深层动机 Intention”双圆盘引导自我复盘，并按关系角色生成六维表达雷达图。",
+        href: "case-aigue.html#project",
+        linkLabel: "查看 AIgue 详情页 ↗",
+      };
+    }
+    if (/唱片|马丁|黑胶|suno/i.test(question)) {
+      return {
+        text: "《马丁·黑胶的唱片店》串联 ChatGPT、ComfyUI 与 Suno AI，把提示词参数藏进与复古店主的深夜对话中，定制专属磁带与黑胶唱片。",
+        href: "case-vinyl.html#project",
+        linkLabel: "查看唱片店详情页 ↗",
+      };
+    }
+    if (/语音|粒子|touchdesigner|3d/i.test(question)) {
+      return {
+        text: "《语音实时交互生成模型》在本地 RTX 4070 上打通语音转写 → LLM → ComfyUI 图转 3D → TouchDesigner 粒子渲染，实现 5–7 秒端到端闭环。",
+        href: "case-voice3d.html#project",
+        linkLabel: "查看语音 3D 详情页 ↗",
+      };
+    }
+    if (/佛手印|如是我身|手势/i.test(question)) {
+      return {
+        text: "《如是我身 · 佛手印》以五种传统佛学手印驱动双投影水镜空间的分支剧情，让观众用身体手势触发不同心境并达成圆满背光结局。",
+        href: "case-foshouyin.html#project",
+        linkLabel: "查看佛手印详情页 ↗",
+      };
+    }
+    if (/植物|漂流|火星|元语言|空间站/i.test(question)) {
+      return {
+        text: "Yue 完成了《漂流植物倡议》（植物电信号 + NASA 火星气象 + 多 Agent 辩论与元语言）及其深空延伸《漂流植物空间站》三层垂直共生架构。",
+        href: "case-drifting.html#project",
+        linkLabel: "查看漂流植物倡议 ↗",
+      };
+    }
+    if (/镜像|水远|山遥|arduino/i.test(question)) {
+      return {
+        text: "在 Arduino 实体装置方向，Yue 创作了探讨规范内化的《镜像协议》和以青绿山水光敏互亮为核心的《水远山遥》。",
+        href: "case-mirror.html#project",
+        linkLabel: "查看镜像协议详情页 ↗",
+      };
+    }
+    if (/简历|pdf|求职|实习意向|resume|cv/i.test(question)) {
+      return {
+        text: "Yue 目前正在寻找北京地区的 AI 产品经理实习机会（大模型应用 / AI 交互 / 创作与陪伴方向）。你可以在线查看她的一页纸 A4 瑞士网格简历，并一键导出为 PDF 或切换纯黑白打印版。",
+        href: "resume.html",
+        linkLabel: "打开一页简历 / 导出 PDF ↗",
+      };
+    }
+    if (/插画|画廊|绘画|原画|画作|gallery|illustration/i.test(question)) {
+      return {
+        text: "站内已开设专属「原创插画画廊」，收录 56 幅个人原创角色设定、概念立绘与氛围插画，支持按横竖画幅筛选与点击全屏高清灯箱浏览。",
+        href: "gallery.html",
+        linkLabel: "进入原创插画画廊（56 幅）↗",
+      };
+    }
+    if (/小红书|自媒体|内容|创作者|粉丝|xhs/i.test(question)) {
+      return {
+        text: "Yue 独立运营小红书账号已积累 1.4w+ 粉丝、13w+ 赞藏，具备成熟的 C 端内容网感与视觉表达力；你可以直接访问她的主页查看过往内容。",
+        href: "https://xhslink.com/o/5X2h5Wp09p4",
+        linkLabel: "访问小红书主页 ↗",
+      };
+    }
+    if (/联系|邮箱|邮件|github|代码|contact/i.test(question)) {
+      return {
+        text: "可以通过邮箱 yue1586315796@gmail.com 联系 Yue，或直接访问她的 GitHub（github.com/yyuuee-liu）查看开源代码。",
         href: "mailto:yue1586315796@gmail.com",
         linkLabel: "写封邮件 ↗",
       };
     }
     if (/教育|清华|学校|学历/i.test(question)) {
       return {
-        text: "Yue 于 2022.09—2026.06 在清华大学美术学院信息艺术设计专业完成本科，2026.09 起在同院系攻读专业硕士。",
+        text: "Yue 于 2022.09—2026.06 在清华大学美术学院信息艺术设计专业完成本科，2026.09 起在同院系攻读硕士研究生，获清华大学优秀毕业成果与优良本科毕业生。",
       };
     }
     if (/技能|技术|工具|开发/i.test(question)) {
       return {
-        text: "她做产品与用户研究，也做生成式 AI 工作流、交互原型和创意技术。现有经历涉及 ComfyUI、JavaScript、Python、Unity、TouchDesigner、Blender、Arduino、ESP32、Figma 和 FairyGUI。",
-      };
-    }
-    if (/生成世|aigue|吵架|黑胶|唱片|语音实时|comfyui/i.test(question)) {
-      return {
-        text: "这些项目已有可核实的文字记录，但本轮还没有导入对应视觉素材，因此不会包装成完整案例。可以在项目档案里查看现有范围。",
-        href: "projects.html#text-title",
-        linkLabel: "查看文字项目记录",
-      };
-    }
-    if (/nava|poly|络图|佛手印|镜海|specular/i.test(question)) {
-      return {
-        text: "NAVA 与 PolyAI 目前只有经历摘要；络图、佛手印、镜海桌宠和 SpecularDeep 的资料仍不足以构成独立案例。项目档案已如实标注这些状态。",
-        href: "projects.html#partial-title",
-        linkLabel: "查看资料状态",
+        text: "她兼具 AI 产品思维、交互设计与全栈原型实现能力，涵盖交互流程、用户测试与对照实验、Prompt/Context 治理、Python、JavaScript/TypeScript、Electron、Figma、FairyGUI、Unity 与 ESP32。",
       };
     }
     if (/ai|产品|项目|经历/i.test(question)) {
       return {
-        text: "当前已开放《抚弦成字》完整案例；生成世、AIgue、马丁·黑胶的唱片店、语音实时交互生成模型等项目先以可核实文字呈现。",
-        href: "projects.html",
-        linkLabel: "进入项目档案",
+        text: "首页直接收录了全部 15 个独立图文案例，涵盖 Wipey（HRI 共同一作）、生成世、络图、镜海 OC 桌宠、抚弦成字、NAVA、AIgue、佛手印与漂流植物系列，点击任意卡片即可进入详情页。",
+        href: "#work",
+        linkLabel: "浏览首页全部 15 项作品 ↓",
       };
     }
     return {
-      text: "这题暂时超出我的本地知识范围。可以换个方向，问问项目、教育、技能、像素贪吃蛇、抚弦成字或联系方式。",
+      text: "我可以帮你快速了解刘樾的 AI 产品与交互经历！你可以试试问：「导出简历」「核心优势」「Wipey」「生成世」「络图」「镜海桌宠」「插画画廊」「小红书」或「联系方式」。",
+      href: "resume.html",
+      linkLabel: "先看一页纸简历 ↗",
     };
+  }
+
+  /* 首页 15 项作品分类筛选交互 */
+  const workFilterBtns = [...document.querySelectorAll(".work-filter-btn[data-filter]")];
+  const workItems = [...document.querySelectorAll("[data-work-item]")];
+  const projectArchiveWrap = document.querySelector(".project-archive");
+  const galleryDivider = document.querySelector("#more-works-heading");
+  const galleryGrid = document.querySelector(".project-gallery");
+  if (workFilterBtns.length && workItems.length) {
+    workFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        workFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        workItems.forEach((item) => {
+          const tags = (item.dataset.tags || "").split(/\s+/).filter(Boolean);
+          const match = filter === "all" || tags.includes(filter);
+          item.classList.toggle("is-filtered-out", !match);
+        });
+        if (projectArchiveWrap) {
+          const anyTop = [...projectArchiveWrap.querySelectorAll("[data-work-item]")].some(
+            (el) => !el.classList.contains("is-filtered-out"),
+          );
+          projectArchiveWrap.classList.toggle("is-filtered-out", !anyTop);
+        }
+        if (galleryGrid && galleryDivider) {
+          const anyMore = [...galleryGrid.querySelectorAll("[data-work-item]")].some(
+            (el) => !el.classList.contains("is-filtered-out"),
+          );
+          galleryDivider.classList.toggle("is-filtered-out", !anyMore);
+          galleryGrid.classList.toggle("is-filtered-out", !anyMore);
+        }
+      });
+    });
   }
 
   function appendBubble(content, role) {

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script>try{if(localStorage.getItem("yue_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4fa">
+  <meta name="description" content="语音实时交互生成模型 — 串联语音转录、LLM 提示词控制、ComfyUI 文生图/图转 3D 与 TouchDesigner 实时点云粒子的端到端虚拟交互装置。">
+  <link rel="icon" href="favicon.svg?v=20261209a" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>语音实时交互生成模型｜刘樾</title>
+  <link rel="stylesheet" href="style.css?v=20261209j">
+</head>
+<body class="content-page case-page">
+  <a class="skip-link" href="#project">跳至案例内容</a>
+  <header class="content-header">
+    <div class="header-left">
+      <a class="back-home-btn" href="index.html#home" aria-label="返回主页">← HOME <span>返回</span></a>
+      <a class="content-logo" href="index.html#home">YUE_OS<span></span></a>
+    </div>
+    <nav aria-label="全站导航">
+      <a href="index.html#work"><b>WORKS</b><span>作品</span></a>
+      <a href="gallery.html"><b>GALLERY</b><span>画廊</span></a>
+      <a href="about.html"><b>PROFILE</b><span>档案</span></a>
+      <a href="resume.html"><b>RESUME</b><span>简历</span></a>
+      <a href="index.html#contact"><b>CONTACT</b><span>联系</span></a>
+      <button type="button" class="content-theme-btn" aria-pressed="false" title="切换极光黑夜 / 柔雾天幕">🌙 NIGHT <span>极光</span></button>
+    </nav>
+  </header>
+
+  <main id="project">
+    <section class="case-hero content-shell" aria-labelledby="case-title">
+      <div class="page-label"><span>完整案例 / 10</span><span>实时生成式交互 · 虚拟交互装置</span></div>
+      <div class="case-heading">
+        <div>
+          <p class="case-award"><span aria-hidden="true"></span>RTX 4070 本地 5–7s 端到端语音到 3D 粒子闭环</p>
+          <p class="kicker">REAL-TIME VOICE-TO-3D PARTICLE PIPELINE</p>
+          <h1 id="case-title">语音实时交互生成模型<span>。</span></h1>
+        </div>
+        <p class="case-lede">将自然语音直接转化为空间中漂浮重组的三维点云粒子：打通“语音转录 → LLM 中译英与生成节流 → ComfyUI 文生图/抠背/图转 3D → TouchDesigner 自动解析 RGB 与空间坐标”的端到端实时工作流。</p>
+      </div>
+      <dl class="case-meta" aria-label="项目基本信息">
+        <div><dt>作品形式</dt><dd>虚拟实时交互装置 · 多模态生成管线实验</dd></div>
+        <div><dt>核心技术栈</dt><dd>ASR 语音转录 · 大语言模型 · ComfyUI · TouchDesigner</dd></div>
+        <div><dt>实测延迟</dt><dd>本地 RTX 4070 显卡环境下，单次语音到 3D 粒子成型仅需 5–7 秒</dd></div>
+        <div><dt>关键挑战</dt><dd>把离散、高耗时的 AIGC 离线管线压缩至展厅可现场交互的准实时体验</dd></div>
+      </dl>
+
+      <div class="case-metrics" aria-label="性能与链路指标">
+        <article>
+          <span>端到端耗时</span>
+          <strong>5–7 <em>秒</em></strong>
+          <p>RTX 4070 消费级显卡经多轮压测稳定运行</p>
+        </article>
+        <article>
+          <span>串联环节</span>
+          <strong>4 <em>级流水线</em></strong>
+          <p>语音转写 → LLM 编排 → ComfyUI 3D 生成 → TD 粒子渲染</p>
+        </article>
+        <article>
+          <span>生成控制</span>
+          <strong>对话 <em>节流</em></strong>
+          <p>由 LLM 自动完成中译英与对话轮次触发频率控制</p>
+        </article>
+        <article>
+          <span>视觉输出</span>
+          <strong>RGB <em>点云</em></strong>
+          <p>自动提取 3D 模型空间坐标与色彩映射为动态呼吸粒子</p>
+        </article>
+      </div>
+    </section>
+
+    <figure class="hero-media content-shell media-frame" data-reveal>
+      <img src="assets/archive/cover-voice3d.jpg" alt="语音实时交互生成模型 TouchDesigner 蝴蝶、植物、兔子与骏马 3D 粒子点云渲染效果" width="960" height="600">
+      <figcaption>实时点云渲染效果：观众口述意象（蝴蝶、植物、白兔、骏马等）数秒内即在空间网格中由粒子凝聚成型</figcaption>
+    </figure>
+
+    <section class="case-section content-shell" aria-labelledby="voice3d-pipe-title">
+      <div class="section-rail"><span>01</span><p>技术架构与四级实时闭环</p></div>
+      <div class="section-copy" data-reveal>
+        <p class="kicker">打通 AIGC 节点引擎与实时图形渲染的“最后一公里”</p>
+        <h2 id="voice3d-pipe-title">如何让离线 3D 生成管线拥有展厅级的即时回应感？</h2>
+        <p>在交互装置场景里，如果观众说完一句话要干等一两分钟才能看到画面，整个“言出法随”的魔法感就会彻底断裂。该项目围绕<strong>低延迟、自动化、稳定性</strong>三个工程目标，对整条跨工具链路做了深度定制与裁剪：</p>
+        <ol class="mechanism-list">
+          <li>
+            <span>语音转录与 LLM 提示词控制器</span>
+            <p>实时捕捉现场语音并转录为中文文本，随后交由大语言模型完成两项关键工作：一是精准中译英并补全适合单主体 3D 建模的 Clip 提示词；二是通过对话次数与语义完整度控制图像触发频次，避免碎语反复阻塞显卡队列。</p>
+          </li>
+          <li>
+            <span>ComfyUI 一体化 3D 资产工作流</span>
+            <p>将「快速文生图 → 自动主体抠除背景 → 单图转 3D 网格模型」封装为单一 API 工作流，经由本地 WebSocket 与 TouchDesigner 直连通信，把传统分钟级任务压缩到消费级 RTX 4070 显卡上的 5–7 秒区间。</p>
+          </li>
+          <li>
+            <span>TouchDesigner 点云解析与动态粒化</span>
+            <p>新模型落盘后，TouchDesigner 自动读取几何体顶点空间坐标（XYZ）与纹理 RGB 色彩通道，驱动粒子系统完成旧形态散开与新形态汇聚的平滑过渡，消除生硬切图感。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <figure class="wide-media media-frame" data-reveal>
+      <img src="assets/archive/voice3d.jpg" alt="语音实时交互生成模型完整展板：TouchDesigner 节点图、ComfyUI 客户端桥接与 3D 粒子生成成果" width="2000" height="566" loading="lazy">
+      <figcaption>完整工程展板（点击放大查看左侧 TouchDesigner 节点网络、ComfyUI 桥接面板与右侧多组实时生成粒子）</figcaption>
+    </figure>
+
+    <section class="case-next content-shell">
+      <div>
+        <p class="kicker">下一个完整案例</p>
+        <h2>如是我身 · 佛手印</h2>
+      </div>
+      <a class="solid-link" href="case-foshouyin.html#project">查看下一案例 ↗</a>
+    </section>
+  </main>
+
+  <footer class="content-footer">
+    <span>© 2026 YUE_OS / 刘樾</span>
+    <span>资料来源：个人作品集原版展板（Project 02）</span>
+    <a href="#project">回到顶部</a>
+  </footer>
+  <script src="script.js?v=20261209c"></script>
+</body>
+</html>

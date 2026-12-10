@@ -1,23 +1,32 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <script>try{if(localStorage.getItem("yue_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#19191b">
+  <meta name="theme-color" content="#f6f4fa">
   <meta name="description" content="刘樾的毕业设计《抚弦成字》：以古琴减字谱为核心的生成交互装置。">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=20261209a" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>抚弦成字｜刘樾</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261209j">
 </head>
 <body class="content-page case-page">
   <a class="skip-link" href="#project">跳至案例内容</a>
   <header class="content-header">
-    <a class="content-logo" href="index.html#home">YUE_OS<span></span></a>
-    <nav aria-label="案例页导航">
-      <a href="index.html#work">精选项目</a>
-      <a href="projects.html">项目档案</a>
-      <a href="about.html">个人档案</a>
-      <a href="index.html#contact">联系</a>
+    <div class="header-left">
+      <a class="back-home-btn" href="index.html#home" aria-label="返回主页">← HOME <span>返回</span></a>
+      <a class="content-logo" href="index.html#home">YUE_OS<span></span></a>
+    </div>
+    <nav aria-label="全站导航">
+      <a href="index.html#work"><b>WORKS</b><span>作品</span></a>
+      <a href="gallery.html"><b>GALLERY</b><span>画廊</span></a>
+      <a href="about.html"><b>PROFILE</b><span>档案</span></a>
+      <a href="resume.html"><b>RESUME</b><span>简历</span></a>
+      <a href="index.html#contact"><b>CONTACT</b><span>联系</span></a>
+      <button type="button" class="content-theme-btn" aria-pressed="false" title="切换极光黑夜 / 柔雾天幕">🌙 NIGHT <span>极光</span></button>
     </nav>
   </header>
 
@@ -183,10 +192,10 @@
 
     <section class="case-next content-shell">
       <div>
-        <p class="kicker">继续浏览</p>
-        <h2>查看其他项目记录</h2>
+        <p class="kicker">下一个完整案例</p>
+        <h2>NAVA · 智能节律系统</h2>
       </div>
-      <a class="solid-link" href="projects.html">进入项目档案</a>
+      <a class="solid-link" href="case-nava.html#project">查看下一案例 ↗</a>
     </section>
   </main>
 
@@ -195,6 +204,6 @@
     <span>资料来源：毕设故事公众号存档与最终答辩材料</span>
     <a href="#project">回到顶部</a>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261209c"></script>
 </body>
 </html>

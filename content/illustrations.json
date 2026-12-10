@@ -1,0 +1,394 @@
+[
+  {
+    "file": "art-23.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-07.jpg",
+    "w": 1600,
+    "h": 1138,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-05.jpg",
+    "w": 1194,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-04.jpg",
+    "w": 1194,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-19.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-21.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-32.jpg",
+    "w": 1600,
+    "h": 900,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-54.jpg",
+    "w": 1600,
+    "h": 920,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-38.jpg",
+    "w": 1600,
+    "h": 906,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-02.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-37.jpg",
+    "w": 1098,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-08.jpg",
+    "w": 1138,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-06.jpg",
+    "w": 1138,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-33.jpg",
+    "w": 1600,
+    "h": 826,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-30.jpg",
+    "w": 1600,
+    "h": 900,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-01.jpg",
+    "w": 1281,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-09.jpg",
+    "w": 1600,
+    "h": 1051,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-03.jpg",
+    "w": 1131,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-10.jpg",
+    "w": 1051,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-11.jpg",
+    "w": 702,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-12.jpg",
+    "w": 1600,
+    "h": 936,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-13.jpg",
+    "w": 1084,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-14.jpg",
+    "w": 1600,
+    "h": 1049,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-15.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-16.jpg",
+    "w": 1600,
+    "h": 995,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-17.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-18.jpg",
+    "w": 817,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-20.jpg",
+    "w": 1273,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-22.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-24.jpg",
+    "w": 1600,
+    "h": 931,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-25.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-26.jpg",
+    "w": 1600,
+    "h": 1131,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-27.jpg",
+    "w": 1600,
+    "h": 1065,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-28.jpg",
+    "w": 1311,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-29.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-31.jpg",
+    "w": 1600,
+    "h": 835,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-34.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-35.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-36.jpg",
+    "w": 1600,
+    "h": 1101,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-39.jpg",
+    "w": 1131,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-40.jpg",
+    "w": 1084,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-41.jpg",
+    "w": 1068,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-42.jpg",
+    "w": 1084,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-43.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-44.jpg",
+    "w": 1600,
+    "h": 1075,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-45.jpg",
+    "w": 1600,
+    "h": 993,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-46.jpg",
+    "w": 1600,
+    "h": 1025,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-47.jpg",
+    "w": 1600,
+    "h": 1127,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-48.jpg",
+    "w": 1600,
+    "h": 963,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-49.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-50.jpg",
+    "w": 1600,
+    "h": 1199,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-51.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-52.jpg",
+    "w": 1600,
+    "h": 1145,
+    "orient": "landscape",
+    "hidden": false
+  },
+  {
+    "file": "art-53.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-55.jpg",
+    "w": 1199,
+    "h": 1600,
+    "orient": "portrait",
+    "hidden": false
+  },
+  {
+    "file": "art-56.jpg",
+    "w": 1600,
+    "h": 1199,
+    "orient": "landscape",
+    "hidden": false
+  }
+]

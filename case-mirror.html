@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script>try{if(localStorage.getItem("yue_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(_){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4fa">
+  <meta name="description" content="镜像协议（Mirror Protocols）— 结合 Arduino 避障避光小车、180° 追光舵机镜阵与 TouchDesigner 灯光轨迹可视化的实体交互装置。">
+  <link rel="icon" href="favicon.svg?v=20261209a" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>镜像协议｜刘樾</title>
+  <link rel="stylesheet" href="style.css?v=20261209j">
+</head>
+<body class="content-page case-page">
+  <a class="skip-link" href="#project">跳至案例内容</a>
+  <header class="content-header">
+    <div class="header-left">
+      <a class="back-home-btn" href="index.html#home" aria-label="返回主页">← HOME <span>返回</span></a>
+      <a class="content-logo" href="index.html#home">YUE_OS<span></span></a>
+    </div>
+    <nav aria-label="全站导航">
+      <a href="index.html#work"><b>WORKS</b><span>作品</span></a>
+      <a href="gallery.html"><b>GALLERY</b><span>画廊</span></a>
+      <a href="about.html"><b>PROFILE</b><span>档案</span></a>
+      <a href="resume.html"><b>RESUME</b><span>简历</span></a>
+      <a href="index.html#contact"><b>CONTACT</b><span>联系</span></a>
+      <button type="button" class="content-theme-btn" aria-pressed="false" title="切换极光黑夜 / 柔雾天幕">🌙 NIGHT <span>极光</span></button>
+    </nav>
+  </header>
+
+  <main id="project">
+    <section class="case-hero content-shell" aria-labelledby="case-title">
+      <div class="page-label"><span>完整案例 / 14</span><span>Arduino 实体交互装置 · 轨迹可视化</span></div>
+      <div class="case-heading">
+        <div>
+          <p class="case-award"><span aria-hidden="true"></span>光敏 + 超声波 + 舵机镜阵 + TouchDesigner 轨迹留痕</p>
+          <p class="kicker">MIRROR PROTOCOLS · PHYSICAL COMPUTING INSTALLATION</p>
+          <h1 id="case-title">镜像协议<span>。</span></h1>
+        </div>
+        <p class="case-lede">用一组持续避障、避光游走的小车与八面自动追光转向的机械镜阵，隐喻高度敏感个体在社会规范凝视下从“迅速适应服从”到“无意识内化”直至“安全界内与无序内心并存”的心理张力。</p>
+      </div>
+      <dl class="case-meta" aria-label="项目基本信息">
+        <div><dt>作品形式</dt><dd>Arduino 实体物理计算装置 + 实时光影轨迹映射</dd></div>
+        <div><dt>小车传感</dt><dd>光敏传感器（避光逃逸）+ 超声波传感器（碰壁自动避障）</dd></div>
+        <div><dt>镜阵机构</dt><dd>光敏电阻阵列 + 伺服舵机（180° 随机巡航与遇光归零锁向）</dd></div>
+        <div><dt>视觉记录</dt><dd>顶部摄像头捕捉 + TouchDesigner 实时保留光斑轨迹成图</dd></div>
+      </dl>
+
+      <div class="case-metrics" aria-label="装置机制拆解">
+        <article>
+          <span>心理叙事演进</span>
+          <strong>4 <em>阶段</em></strong>
+          <p>环境信号 → 敏感服从 → 无意识内化 → 界内无序</p>
+        </article>
+        <article>
+          <span>小车行为策略</span>
+          <strong>双触发</strong>
+          <p>遇墙超声波折返、遇强光主动躲避，形成受限边界内的奔走</p>
+        </article>
+        <article>
+          <span>镜阵凝视机制</span>
+          <strong>180° <em>追踪</em></strong>
+          <p>常态自由慢转，一旦侦测小车亮度信号即立刻锁向凝视</p>
+        </article>
+        <article>
+          <span>数据可视化</span>
+          <strong>轨迹 <em>沉淀</em></strong>
+          <p>TouchDesigner 将每次规避与折返叠印为杂乱却闭锁的光轨</p>
+        </article>
+      </div>
+    </section>
+
+    <figure class="hero-media content-shell media-frame" data-reveal>
+      <img src="assets/archive/cover-mirror.jpg" alt="镜像协议实体装置现场：深蓝光影下环绕排布的伺服舵机镜阵" width="960" height="600">
+      <figcaption>装置实拍：环伺四周的机械镜面随时捕捉场中发光小车的动向，以冰冷的折射光构建隐形规训边界</figcaption>
+    </figure>
+
+    <section class="case-section content-shell" aria-labelledby="mirror-concept-title">
+      <div class="section-rail"><span>01</span><p>概念隐喻与行为协议</p></div>
+      <div class="section-copy" data-reveal>
+        <p class="kicker">看似安全的界内秩序，与逐渐失序的内在轨迹</p>
+        <h2 id="mirror-concept-title">把“社会规范的无意识内化”写进一套机械博弈协议里。</h2>
+        <p>《镜像协议》试图用物理机器人的即时反应，可视化一种常见却隐蔽的心理过程：对环境极其敏感的人能够迅速捕捉社会信号与评价标准，并因顺应规范获得短暂的“安全奖赏”；久而久之，服从变成自动反应，个体在无形边界里越走越熟练，内心世界却在不断自我折返中陷入无序。</p>
+        <ol class="mechanism-list">
+          <li>
+            <span>01 环境信号与避障/避光小车</span>
+            <p>搭载光源、超声波与光敏传感器的小车象征敏锐的个体：它在场域内不断移动，一触及物理边界便立刻转向避障，一遭遇来自镜面的反射强光便本能避光撤离。</p>
+          </li>
+          <li>
+            <span>02 伺服舵机镜阵的“凝视协议”</span>
+            <p>四周竖立的镜片平日以 180° 随机角度缓慢摆动；每当镜面下的光敏电阻捕获到小车靠近的光亮信号，舵机便立即将角度归零、正对小车把光线重新反射回去，迫使小车改变路径。</p>
+          </li>
+          <li>
+            <span>03 TouchDesigner 轨迹显影</span>
+            <p>上方摄像头持续追踪光点，交由 TouchDesigner 保留延迟轨迹。随着时间推移，看似严格守在安全边框内的小车，在画布上留下了一张高度焦虑、不断折返交错的“界内无序”轨迹图。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <figure class="wide-media media-frame" data-reveal>
+      <img src="assets/archive/mirror.jpg" alt="镜像协议完整展板：概念四阶段说明、硬件交互逻辑结构图与现场光影实拍" width="2000" height="566" loading="lazy">
+      <figcaption>完整装置展板（点击放大浏览四阶段概念阐释、三维交互结构示意图与现场多角度实拍）</figcaption>
+    </figure>
+
+    <section class="case-next content-shell">
+      <div>
+        <p class="kicker">下一个完整案例</p>
+        <h2>水远山遥</h2>
+      </div>
+      <a class="solid-link" href="case-mountains.html#project">查看下一案例 ↗</a>
+    </section>
+  </main>
+
+  <footer class="content-footer">
+    <span>© 2026 YUE_OS / 刘樾</span>
+    <span>资料来源：个人作品集原版展板（Project 07）</span>
+    <a href="#project">回到顶部</a>
+  </footer>
+  <script src="script.js?v=20261209c"></script>
+</body>
+</html>
