@@ -147,19 +147,41 @@
       transform: translateY(-1px);
     }
 
-    /* A4 画板（严格保留单页瑞士网格打印比例） */
+    .toolbar-btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: var(--laser-grad);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(71, 104, 242, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: all 0.16s ease;
+    }
+
+    .toolbar-btn-link:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* A4 画板（严格保留单页瑞士网格打印比例，永不裁切文字） */
     .page {
       width: 210mm;
       min-height: 297mm;
       margin: 16px auto 32px;
-      padding: 10.5mm 13mm 8.5mm;
+      padding: 9.5mm 12.5mm 8mm;
       background: var(--paper);
       border-radius: 6px;
       box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
       display: flex;
       flex-direction: column;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
 
     /* 顶部微像素节奏条（呼应 YUE_OS 视觉系统） */
@@ -169,6 +191,7 @@
       left: 0;
       right: 0;
       height: 3.2px;
+      border-radius: 6px 6px 0 0;
       background: linear-gradient(
         90deg,
         var(--ink) 0 82%,
@@ -324,14 +347,14 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 7.5px;
+      gap: 6.5px;
     }
 
     .cv-section {
       display: grid;
       grid-template-columns: 27mm minmax(0, 1fr);
-      gap: 6mm;
-      padding-bottom: 7px;
+      gap: 5.5mm;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -385,7 +408,7 @@
     .sec-content {
       display: flex;
       flex-direction: column;
-      gap: 6.5px;
+      gap: 5.5px;
       min-width: 0;
     }
 
@@ -496,6 +519,13 @@
       font-size: 7.1pt;
       color: var(--muted);
       letter-spacing: 0.01em;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    a.entry-repo:hover {
+      color: var(--ink);
+      border-bottom-color: var(--hairline);
     }
 
     /* 瑞士方形像素列表 */
@@ -503,14 +533,14 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 2.2px;
+      gap: 2px;
     }
 
     ul.bullets li {
       position: relative;
       padding-left: 9.5px;
-      font-size: 8.35pt;
-      line-height: 1.47;
+      font-size: 8.2pt;
+      line-height: 1.43;
       color: var(--ink-2);
       text-align: justify;
     }
@@ -602,7 +632,7 @@
       font-weight: 600;
     }
 
-    @media (max-width: 820px) {
+    @media screen and (max-width: 820px) {
       .toolbar {
         border-radius: 20px;
         flex-wrap: wrap;
@@ -654,28 +684,49 @@
       border-color: #ffffff;
     }
 
-    /* 打印精确控制 */
+    /* 打印精确控制：彻底覆盖深色背景，确保严格 1 页完整无裁切 */
     @page {
       size: A4 portrait;
       margin: 0;
     }
 
     @media print {
+      html,
+      html[data-theme="dark"],
+      html[data-theme="dark"] body,
       body {
-        background: #ffffff;
-        padding-bottom: 0;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        background: #ffffff !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        width: 210mm !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .toolbar {
         display: none !important;
       }
       .page {
-        margin: 0;
-        border-radius: 0;
-        box-shadow: none;
-        width: 210mm;
-        height: 297mm;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        width: 210mm !important;
+        min-height: 296.5mm !important;
+        height: auto !important;
+        padding: 9mm 12.5mm 7.5mm !important;
+        overflow: visible !important;
+        break-inside: avoid;
+      }
+      .top-bar {
+        border-radius: 0 !important;
+      }
+      .cv-section,
+      .entry,
+      .skills-matrix,
+      .colophon {
+        break-inside: avoid;
       }
     }
   </style>
@@ -684,12 +735,13 @@
   <div class="toolbar">
     <div class="toolbar-left">
       <a class="toolbar-back" href="index.html">← 返回作品集</a>
-      <span class="toolbar-tip">一页纸 A4 瑞士网格排版 · 导出 PDF 时建议勾选「背景图形」并关闭「页眉和页脚」</span>
+      <span class="toolbar-tip">一页纸 A4 瑞士网格排版 · 支持一键直接下载完整矢量 PDF（文字可选、链接可点）</span>
     </div>
     <div class="toolbar-actions">
       <button type="button" id="toggle-site-theme">☀️ DAY</button>
       <button type="button" id="toggle-theme">切换为纯黑白版</button>
-      <button type="button" class="btn-primary" id="export-pdf-btn">导出 PDF ↗</button>
+      <button type="button" id="export-pdf-btn" title="调用浏览器打印自定义导出">打印 ↗</button>
+      <a class="toolbar-btn-link" id="download-pdf-link" href="assets/LiuYue_AI_PM_Resume.pdf" download="刘樾_AI产品经理实习生_简历.pdf">直接下载 PDF ↓</a>
     </div>
   </div>
 
@@ -836,7 +888,7 @@
                 <span class="entry-title">Wipey · 具身智能白板交互机器人</span>
                 <span class="entry-tag tag-accent">HRI 2026 共同第一作者</span>
                 <span class="entry-tag">软硬件技术负责人</span>
-                <span class="entry-repo">github.com/yyuuee-liu/Wipey</span>
+                <a class="entry-repo" href="https://github.com/yyuuee-liu/Wipey" target="_blank" rel="noreferrer">github.com/yyuuee-liu/Wipey</a>
               </div>
               <span class="date-mono">2026.11</span>
             </div>
@@ -852,7 +904,7 @@
               <div class="entry-title-group">
                 <span class="entry-title">镜海 OC 桌宠 · AI 情感陪伴与自律效率应用</span>
                 <span class="entry-tag tag-accent">独立产品与全栈实现</span>
-                <span class="entry-repo">github.com/yyuuee-liu/jinghai-desktop-pet</span>
+                <a class="entry-repo" href="https://github.com/yyuuee-liu/jinghai-desktop-pet" target="_blank" rel="noreferrer">github.com/yyuuee-liu/jinghai-desktop-pet</a>
               </div>
               <span class="date-mono">2026.10 — 至今</span>
             </div>
@@ -933,18 +985,56 @@
     }
 
     const btn = document.getElementById("toggle-theme");
-    btn.addEventListener("click", () => {
-      const isMono = document.body.classList.toggle("theme-mono");
+    const downloadLink = document.getElementById("download-pdf-link");
+    const pageEl = document.querySelector(".page");
+
+    function syncThemeMode(isMono) {
+      document.body.classList.toggle("theme-mono", isMono);
       btn.textContent = isMono ? "切换为 YUE_OS 品红点缀版" : "切换为纯黑白版";
+      if (downloadLink) {
+        downloadLink.href = isMono ? "assets/LiuYue_AI_PM_Resume_Mono.pdf" : "assets/LiuYue_AI_PM_Resume.pdf";
+        downloadLink.download = isMono ? "刘樾_AI产品经理实习生_简历_黑白版.pdf" : "刘樾_AI产品经理实习生_简历.pdf";
+      }
+    }
+
+    if (new URLSearchParams(window.location.search).get("mono") === "1") {
+      syncThemeMode(true);
+    }
+
+    btn.addEventListener("click", () => {
+      syncThemeMode(!document.body.classList.contains("theme-mono"));
     });
 
+    /* 打印前自动检测高度并微缩放，确保在任何系统/字体下都严格完整落在一页 A4 内 */
+    function fitSingleA4ForPrint() {
+      if (!pageEl) return;
+      pageEl.style.zoom = "";
+      const a4Px = (296 / 25.4) * 96; // 约 1118.7px
+      const actual = pageEl.scrollHeight;
+      if (actual > a4Px) {
+        const scale = Math.max(0.86, Math.floor((a4Px / actual) * 1000) / 1000);
+        pageEl.style.zoom = String(scale);
+      }
+    }
+    function resetPrintZoom() {
+      if (pageEl) pageEl.style.zoom = "";
+    }
+    window.addEventListener("beforeprint", fitSingleA4ForPrint);
+    window.addEventListener("afterprint", resetPrintZoom);
+
     const exportBtn = document.getElementById("export-pdf-btn");
-    exportBtn.addEventListener("click", () => window.print());
+    exportBtn.addEventListener("click", () => {
+      fitSingleA4ForPrint();
+      window.print();
+    });
 
     /* 支持通过 resume.html?print=1 进入时自动唤起 PDF 导出 */
     if (new URLSearchParams(window.location.search).get("print") === "1") {
       window.addEventListener("load", () => {
-        setTimeout(() => window.print(), 220);
+        setTimeout(() => {
+          fitSingleA4ForPrint();
+          window.print();
+        }, 220);
       });
     }
   </script>
