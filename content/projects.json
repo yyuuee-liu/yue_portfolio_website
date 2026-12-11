@@ -6,7 +6,7 @@
     "status": "ready",
     "period": "2026.11",
     "one_liner": "通过选择性擦除与像素表情反馈激发公共白板异步共创，N=20 对照实验续写参与率 63.6% vs 33.3%。",
-    "role": "HRI 2026 论文共同第一作者；全部软硬件技术原型实现、Web 中控台与实验支持",
+    "role": "HRI 2027 在投（Under Review）共同第一作者；全部软硬件技术原型实现、Web 中控台与实验支持",
     "case_url": "case-wipey.html#project",
     "repo_url": "https://github.com/yyuuee-liu/Wipey",
     "cover": "assets/wipey/wipey-hero.png"
