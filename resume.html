@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="刘樾（LIU YUE）— AI 产品经理实习生一页纸 A4 简历，支持在线预览与一键导出 PDF。">
   <link rel="icon" href="favicon.svg?v=20261208r" type="image/svg+xml">
-  <title>刘樾 LIU YUE — AI 产品经理实习生简历</title>
+  <title>刘樾_产品经理_个人简历</title>
   <style>
     :root {
       --paper: #ffffff;
@@ -455,6 +455,23 @@
       letter-spacing: 0.01em;
     }
 
+    .edu-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+      margin-top: 2px;
+    }
+
+    .lead-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .lead-strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
     .edu-honors {
       font-size: 8pt;
       color: var(--ink-2);
@@ -741,7 +758,7 @@
       <button type="button" id="toggle-site-theme">☀️ DAY</button>
       <button type="button" id="toggle-theme">切换为纯黑白版</button>
       <button type="button" id="export-pdf-btn" title="调用浏览器打印自定义导出">打印 ↗</button>
-      <a class="toolbar-btn-link" id="download-pdf-link" href="assets/LiuYue_AI_PM_Resume.pdf" download="刘樾_AI产品经理实习生_简历.pdf">直接下载 PDF ↓</a>
+      <a class="toolbar-btn-link" id="download-pdf-link" href="assets/刘樾_产品经理_个人简历.pdf" download="刘樾_产品经理_个人简历.pdf">直接下载 PDF ↓</a>
     </div>
   </div>
 
@@ -751,13 +768,12 @@
     <!-- 刊头 -->
     <header class="masthead">
       <div>
-        <div class="identity-kicker"><i></i>YUE_OS // CURRICULUM VITAE</div>
         <div class="name-row">
           <h1>刘樾<span class="dot">．</span></h1>
           <span class="en-name">LIU YUE</span>
         </div>
         <p class="role-line">
-          AI 产品经理实习生 <span class="sep">/</span> 北京 <span class="sep">/</span> 大模型应用 · AI 交互产品 · 创作与陪伴
+          AI 产品经理实习生 <span class="sep">/</span> 北京 · 2028 届 · 大模型应用与交互产品
         </p>
       </div>
 
@@ -781,15 +797,15 @@
       </div>
       <div class="hl-cell">
         <span class="hl-label">RESEARCH</span>
-        <span class="hl-val">HRI 2027 <em>在投共同一作</em></span>
+        <span class="hl-val">HRI 2027 <em>已收录 · 共同一作</em></span>
       </div>
       <div class="hl-cell">
         <span class="hl-label">BUILDER</span>
-        <span class="hl-val">独立全栈原型 · 软硬一体落地</span>
+        <span class="hl-val">独立全栈原型 · 软硬件落地</span>
       </div>
       <div class="hl-cell">
-        <span class="hl-label">C-END SENSE</span>
-        <span class="hl-val">小红书 <em>1.4w+</em> 粉 · 13w+ 赞藏</span>
+        <span class="hl-label">AI PRODUCT</span>
+        <span class="hl-val">主导对话式检索与多模型对比交互设计</span>
       </div>
     </div>
 
@@ -802,60 +818,67 @@
           <span class="sec-en">Education</span>
         </div>
         <div class="sec-content">
-          <div style="display:flex; flex-direction:column; gap:3px;">
+          <div style="display:flex; flex-direction:column; gap:2.5px;">
             <div class="edu-row">
               <div class="edu-main">
-                <strong>清华大学</strong>
-                <span>美术学院 · 信息艺术设计专业 ｜ 硕士研究生</span>
+                <strong>清华大学美术学院</strong>
+                <span>信息艺术设计专业 · 硕士研究生</span>
               </div>
-              <span class="date-mono">2026.09 — 至今</span>
+              <span class="date-mono">2026.9-2028.6（预计）</span>
             </div>
             <div class="edu-row">
               <div class="edu-main">
-                <strong>清华大学</strong>
-                <span>美术学院 · 艺术与科技（信息艺术设计系） ｜ 本科</span>
+                <strong>清华大学美术学院</strong>
+                <span>艺术与科技（信息艺术设计系） · 本科</span>
                 <span class="gpa-pill">GPA 3.94 / 4.00</span>
               </div>
-              <span class="date-mono">2022.09 — 2026.06</span>
+              <span class="date-mono">2022.9-2026.6</span>
             </div>
           </div>
-          <div class="edu-honors">
-            <strong>荣誉与毕设</strong>：2026 清华大学优秀毕业成果（独立完成《抚弦成字》Vibe Coding + 压电传感/Unity 软硬全链路交互设计）、优良本科毕业生、三好学生；2023/2025 综合优秀奖学金、2024 黄乾亨奖学金；中国国际大学生创新大赛（2024）铜奖、“两山杯”全国创新创业大赛二等奖（项目负责人）。
-          </div>
+          <ul class="bullets edu-notes">
+            <li><span class="lead-strong">荣誉与毕设</span> 清华大学优秀毕业成果、优良本科毕业生、综合优秀奖学金。独立完成《抚弦成字》软硬件设计。</li>
+            <li><span class="lead-strong">创新竞赛</span> 获中国国际大学生创新大赛（2024）铜奖，作为项目负责人获“两山杯”全国创新创业大赛二等奖。</li>
+          </ul>
         </div>
       </section>
 
-      <!-- 02 科研、实习与上线产品实践 -->
+      <!-- 02 实习实践 -->
       <section class="cv-section">
         <div class="sec-rail">
           <div class="sec-num">02</div>
-          <h2>实习与实践</h2>
+          <h2>实习实践</h2>
           <span class="sec-en">Experience</span>
         </div>
         <div class="sec-content">
           <article class="entry">
             <div class="entry-head">
               <div class="entry-title-group">
-                <span class="entry-title">清华大学人机交互与普适计算实验室</span>
-                <span class="entry-tag tag-accent">交互设计实习生 · PolyAI</span>
+                <span class="entry-title">清华大学人机交互与普适计算实验室 · PolyAI</span>
+                <span class="entry-tag">交互设计实习生</span>
               </div>
-              <span class="date-mono">2025.12 — 至今</span>
+              <span class="date-mono">2025.12-至今</span>
             </div>
             <ul class="bullets">
-              <li>深度参与实验室在研 <strong>PolyAI（AI 搜索工具）</strong> 产品化落地，主导核心<strong>交互流程设计、界面设计与用户测试</strong>，通过多轮用户测试定位搜索意图澄清与多源结果对比中的体验断点，推动流程与界面持续迭代。</li>
+              <li class="accent-bullet"><span class="lead-accent">项目概述</span> 帮助用户按任务选择 AI 工具，支持对话式检索，并可对比多个模型生成的文本、图像或音频。</li>
+              <li><span class="lead-strong">主导用户测试</span> 组织多轮测试，定位用户在澄清搜索意图、逐项比较模型回答时遇到的困难，推动流程改版。</li>
+              <li><span class="lead-strong">改进搜索流程</span> 主导搜索流程与界面设计，在结果页展示<strong>系统对任务的理解和推荐理由</strong>。用户可在原对话中补充限制条件，回看每轮推荐结果，判断哪些工具更符合需求。</li>
+              <li><span class="lead-strong">迭代对比界面</span> 根据测试反馈，将多个模型对同一问题的回答并排展示。用户选定评测维度后，界面会<strong>高亮各回答中的对应原文</strong>，方便逐项比较并核对评测依据。</li>
             </ul>
           </article>
 
           <article class="entry">
             <div class="entry-head">
               <div class="entry-title-group">
-                <span class="entry-title">生成世（GEN-WORLD）多 Agent AI 互动叙事平台</span>
-                <span class="entry-tag">核心 UI 视觉 · 内测已部署</span>
+                <span class="entry-title">生成世 GEN-WORLD · AI 互动小说平台</span>
+                <span class="entry-tag">编辑器 UI 与移动端视觉设计</span>
               </div>
-              <span class="date-mono">2025.08 — 2026.09</span>
+              <span class="date-mono">2025.8-2026.9</span>
             </div>
             <ul class="bullets">
-              <li>参与真实落地的移动端 AIGC 互动叙事与社区产品建设（项目获<strong>清华智理杯 1/109、百度文心 2026 路演冠军、HICOOL 梦想新星奖</strong>），历时一年主导多轮大版本视觉迭代至最终绿色设计体系（兼参与部分功能策划），覆盖发现首页、角色档案、节点树创作工具链与社区核心模块。</li>
+              <li class="accent-bullet"><span class="lead-accent">项目概述</span> 读者与 AI 角色对话，用自己的回答改变剧情走向。创作者可在编辑器中直接编排剧本、设置分支。平台已进入内测。团队获清华智理杯第一名、百度文心 2026 路演冠军及 HICOOL 梦想新星奖。</li>
+              <li><span class="lead-strong">设计剧本编辑器</span> 负责章节管理、场景编辑与分支跳转的界面设计。将分支规则拆为<strong>触发条件和目标场景</strong>。创作者可根据读者的选择、数值条件或 AI 对话结果，指定故事接下来进入的场景。</li>
+              <li><span class="lead-strong">提出横向剧情看板</span> 针对多分支剧本中跨场景跳转难追踪的问题，提出<strong>横向排列场景、标明分支去向</strong>的方案，让创作者在同一视图中检查不同选择对应的剧情路径。</li>
+              <li><span class="lead-strong">主导视觉迭代</span> 确立移动端以绿色为主的视觉风格，迭代发现首页、角色档案和社区界面。</li>
             </ul>
           </article>
 
@@ -865,96 +888,85 @@
                 <span class="entry-title">么么卡游戏公司</span>
                 <span class="entry-tag">交互设计实习生</span>
               </div>
-              <span class="date-mono">2025.05 — 2025.09</span>
+              <span class="date-mono">2025.5-2025.9</span>
             </div>
             <ul class="bullets">
-              <li>负责核心系统页面与交互流程设计，全程跟进需求评审与版本迭代；与策划、研发、美术团队高频协同，基于 <strong>FairyGUI</strong> 完成组件规范拆解与工程落地。</li>
+              <li class="accent-bullet"><span class="lead-accent">项目概述</span> 负责游戏核心系统的页面与交互流程设计，参与需求评审并跟进版本迭代。</li>
+              <li><span class="lead-strong">推进界面交付</span> 与策划、美术和研发协作，<strong>拆解界面组件并梳理复用规范</strong>，使用 FairyGUI 完成页面搭建。</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <!-- 03 核心产品项目 -->
+      <!-- 03 核心项目 -->
       <section class="cv-section">
         <div class="sec-rail">
           <div class="sec-num">03</div>
           <h2>核心项目</h2>
-          <span class="sec-en">Key Projects</span>
+          <span class="sec-en">Projects</span>
         </div>
         <div class="sec-content">
           <article class="entry">
             <div class="entry-head">
               <div class="entry-title-group">
                 <span class="entry-title">Wipey · 具身智能白板交互机器人</span>
-                <span class="entry-tag tag-accent">HRI 2027 在投 · 共同一作</span>
                 <span class="entry-tag">软硬件技术负责人</span>
-                <a class="entry-repo" href="https://github.com/yyuuee-liu/Wipey" target="_blank" rel="noreferrer">github.com/yyuuee-liu/Wipey</a>
+                <span class="entry-tag tag-accent">HRI 2027 已收录 · 共同第一作者</span>
+                <a class="entry-repo" href="https://github.com/yyuuee-liu/Wipey" target="_blank" rel="noreferrer">GitHub</a>
               </div>
               <span class="date-mono">2026.11</span>
             </div>
             <ul class="bullets">
-              <li><strong>反直觉机制</strong>：针对公共白板异步共创“社交尴尬、参与率低”痛点，将“擦除”重构为社交破冰触发器，设计<strong>基于空间占用率的双模式闭环</strong>——低占用时「选择性擦除」留悬念促续写，高占用时「全板清扫」自动释放空间。</li>
-              <li><strong>取舍与落地</strong>：独立完成软硬件原型与 Web 中控台搭建，串联文字识别、大模型选段擦除与像素表情反馈；在体验与成本间做关键取舍——刻意省去复杂抬升结构改用平面路径避障降本，并用预设人格策略约束表情输出，避免大模型直控导致体验失控。</li>
-              <li class="accent-bullet"><strong>实验验证</strong>：清华大学 N=20 组间对照用户实验显示，实验组续写/二创参与率达 <span class="metric">63.6%</span>（对照组 33.3%，近翻倍），启发度 <span class="metric">3.73 vs 1.78</span>，续写意愿 <span class="metric">4.00 vs 2.56</span>（5 分制），作为<strong>共同第一作者</strong>投稿 HRI 2027（Under Review）。</li>
+              <li class="accent-bullet"><span class="lead-accent">项目概述</span> 探索公共白板的异步共创。通过机器人擦除部分文字，邀请后来者续写、回应或重新解读已有内容。</li>
+              <li><span class="lead-strong">设计擦除策略</span> 根据白板占用率切换模式，<strong>低占用时局部擦除</strong>，保留续写线索，<strong>高占用时清空白板</strong>，腾出空间。</li>
+              <li><span class="lead-strong">独立搭建原型</span> 开发软硬件原型与 Web 中控台，串联文字识别、大模型选段和擦除动作。<strong>用平面路径避障替代机械抬升</strong>，简化硬件结构，并用预设的角色性格规则约束机器人表情。</li>
+              <li><span class="lead-strong">分析共创行为</span> 对比 20 名参与者的续写与二创行为。看到擦除过程的实验组参与率为 <span class="metric">63.6%（7/11）</span>，仅看到相同最终文本的对照组为 <strong>33.3%（3/9）</strong>。两组启发度均分分别为 <strong>3.73</strong> 和 <strong>1.78</strong>（满分 5 分）。</li>
             </ul>
           </article>
 
           <article class="entry">
             <div class="entry-head">
               <div class="entry-title-group">
-                <span class="entry-title">镜海 OC 桌宠 · AI 情感陪伴与自律效率应用</span>
-                <span class="entry-tag tag-accent">独立产品与全栈实现</span>
-                <a class="entry-repo" href="https://github.com/yyuuee-liu/jinghai-desktop-pet" target="_blank" rel="noreferrer">github.com/yyuuee-liu/jinghai-desktop-pet</a>
+                <span class="entry-title">镜海 OC 桌宠 · AI 陪伴与专注应用</span>
+                <span class="entry-tag">独立产品设计与全栈开发</span>
+                <a class="entry-repo" href="https://github.com/yyuuee-liu/jinghai-desktop-pet" target="_blank" rel="noreferrer">GitHub</a>
               </div>
-              <span class="date-mono">2026.10 — 至今</span>
+              <span class="date-mono">2026.10-至今</span>
             </div>
             <ul class="bullets">
-              <li class="accent-bullet"><strong>场景融合与真实日用</strong>：基于原创手绘 Q 版角色打造 Electron 本地优先陪伴效率客户端，内置 7 名角色、5 个受控多人房与 5 套完整主题；<strong>本人已连续深度日用 <span class="metric">99 天</span>、累计专注 <span class="metric">12,789 分钟</span>（213+ 小时）、完成 79 项待办</strong>，用真实高频使用持续驱动产品迭代。</li>
-              <li><strong>数值与上下文治理</strong>：设计<strong>防刷型亲密度与代币经济体系</strong>（分来源冷却与日上限 10 点、番茄钟阶梯兑换、按键代币仅消费外观不买亲密度）；自研<strong>本地剧情选择器</strong>替代全文喂给大模型（事件 24h / 台词 72h 冷却 + 信赖度 &gt;90 门控），兼顾人设稳定、防剧透与推理成本。</li>
-              <li><strong>容错与隐私</strong>：设计“计时守护”与智能工作识别（锁屏/离开 5 分钟自动保存暂停）；活跃与按键仅本地聚合不记录隐私输入；支持 OpenAI / DeepSeek / 离线多模型流式热切换及每 6 小时本地快照恢复。</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-head">
-              <div class="entry-title-group">
-                <span class="entry-title">络图（MORPH LAB）· AI + Design 智能教学与创作平台</span>
-                <span class="entry-tag">学院重点项目 · UI 视觉与部分信息架构</span>
-              </div>
-              <span class="date-mono">2026.10</span>
-            </div>
-            <ul class="bullets">
-              <li><strong>平台闭环架构</strong>：面向设计学习与 AIGC 创作场景，参与搭建涵盖<strong>「首页双模 AI 入口（对话/生图）— 知识图谱驱动的 17 门原子课程 — MORPH AI 对话编排一键入课 — MODEL/SKILL/LoRA/FLOW 工具广场 — 可标注工具链并一键 Remix 的案例社区」</strong>五大模块的信息流转与交互闭环。</li>
-              <li><strong>设计系统落地</strong>：主导建立全站网页视觉规范与可复用组件库（导航、课程卡片、知识路线图与作品发布表单），输出 10+ 核心页面 1920px 高保真设计并推进 HTML 同步验证。</li>
+              <li class="accent-bullet"><span class="lead-accent">项目概述</span> 将原创角色陪伴融入专注计时与待办管理。个人累计<strong>专注约 213 小时</strong>，完成 79 项待办。</li>
+              <li><span class="lead-strong">设计激励机制</span> 按互动类型设置冷却时间，亲密度每日上限 10 点。<strong>按键代币仅可兑换外观</strong>，防止刷取亲密度。</li>
+              <li><span class="lead-strong">控制模型上下文</span> 开发本地剧情选择器，<strong>按信赖度和冷却时间筛选剧情</strong>，仅将符合条件的片段传给模型。为事件和台词分别设置 24 小时和 72 小时的冷却时间，减少重复触发。</li>
+              <li><span class="lead-strong">保护用户隐私</span> 仅在本地统计活跃时长与按键次数，不记录输入。锁屏或离开 5 分钟后自动保存并暂停计时。</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <!-- 04 综合素质与技能 -->
+      <!-- 04 综合技能 -->
       <section class="cv-section">
         <div class="sec-rail">
           <div class="sec-num">04</div>
-          <h2>综合与技能</h2>
-          <span class="sec-en">Skills &amp; More</span>
+          <h2>综合技能</h2>
+          <span class="sec-en">Skills</span>
         </div>
         <div class="sec-content">
           <div class="skills-matrix">
             <div class="skill-box box-accent">
-              <h3>产品与用户研究</h3>
-              <p>交互流程 · 信息架构 · 用户测试与对照实验 · PRD 撰写 · 数值与经济机制设计</p>
+              <h3>产品与交互设计</h3>
+              <p>需求梳理、PRD 撰写、交互原型<br>Figma、FairyGUI、Unity</p>
             </div>
             <div class="skill-box">
-              <h3>AI 与原型开发</h3>
-              <p>Prompt / Context 治理 · LLM Agent &amp; A2UI 实验 · Python · JS / TS · Electron · ComfyUI</p>
+              <h3>AI 应用开发</h3>
+              <p>提示词设计、上下文管理、多模型接入<br>Python、JS / TS、Electron、ComfyUI</p>
             </div>
             <div class="skill-box">
-              <h3>设计与创意技术</h3>
-              <p>Figma（Design System）· FairyGUI · Unity · TouchDesigner · ESP32 / Arduino</p>
+              <h3>用户研究与数据分析</h3>
+              <p>用户测试、对照实验、参与率比较<br>量表均值与标准差、开放式反馈归纳</p>
             </div>
           </div>
           <p class="leadership-line">
-            <strong>网感、统筹与行业实践</strong>：独立运营小红书账号涨粉 <span class="metric">1.4w+</span>、赞藏 <span class="metric">13w+</span>（B 站实践视频播放 3w+、米画师优选画师）；清华大学学生会第 48 届文艺部副部长，全流程统筹歌手大赛及毕业生音乐节（单场 <strong>3,000+ 人次</strong>，统筹宣传与艺人对接）；参与爱奇艺 Vision Pro 沉浸式观影及搜狐“看展”设计实践。
+            <strong>活动统筹</strong> 曾任清华大学学生会文艺部副部长，统筹校园歌手大赛与毕业生音乐节，单场参与超 <strong>3,000 人次</strong>。
           </p>
         </div>
       </section>
@@ -992,8 +1004,8 @@
       document.body.classList.toggle("theme-mono", isMono);
       btn.textContent = isMono ? "切换为 YUE_OS 品红点缀版" : "切换为纯黑白版";
       if (downloadLink) {
-        downloadLink.href = isMono ? "assets/LiuYue_AI_PM_Resume_Mono.pdf" : "assets/LiuYue_AI_PM_Resume.pdf";
-        downloadLink.download = isMono ? "刘樾_AI产品经理实习生_简历_黑白版.pdf" : "刘樾_AI产品经理实习生_简历.pdf";
+        downloadLink.href = isMono ? "assets/刘樾_产品经理_个人简历_黑白版.pdf" : "assets/刘樾_产品经理_个人简历.pdf";
+        downloadLink.download = isMono ? "刘樾_产品经理_个人简历_黑白版.pdf" : "刘樾_产品经理_个人简历.pdf";
       }
     }
 
