@@ -115,26 +115,26 @@
     </div>
 
     <section class="case-section content-shell" aria-labelledby="mechanism-title">
-      <div class="section-rail"><span>02</span><p>核心机制与方案取舍</p></div>
+      <div class="section-rail"><span>02</span><p>擦除策略与原型落地</p></div>
       <div class="section-copy" data-reveal>
-        <p class="kicker">从产品定义到软硬件权衡</p>
-        <h2 id="mechanism-title">兼顾互动促活、机械降本与 AI 可控性。</h2>
+        <p class="kicker">设计擦除策略 × 独立搭建软硬件原型</p>
+        <h2 id="mechanism-title">兼顾互动促活、硬件降本与 AI 行为可控性。</h2>
         <ol class="mechanism-list">
           <li>
-            <span>双模式闭环</span>
-            <p>基于摄像头估算白板空间占用率：低于阈值（初始设 65%）时执行<strong>选择性擦除</strong>，保留语境促活二创；达到阈值时执行<strong>全板清扫</strong>释放书写空间，兼顾有趣与实用。</p>
+            <span>设计擦除策略（占用率双模式）</span>
+            <p>基于摄像头估算白板空间占用率自动切换模式：低占用（初始阈值 65%）时执行<strong>局部选择性擦除</strong>，保留续写线索促活二创；高占用时执行<strong>全板清扫</strong>释放书写空间，兼顾趣味与实用。</p>
           </li>
           <li>
-            <span>降本结构取舍</span>
-            <p>为降低硬件复杂度与故障率，刻意省去传统 Z 轴抬升机构，采用背面双轴磁吸驱动前部擦除模块，并通过物理网格与空白走廊规划路径，在不抬起擦头的前提下绕开保留字迹。</p>
+            <span>独立搭建原型与结构降本</span>
+            <p>独立开发软硬件原型与统一 Web 中控台，串联文字识别、大模型选段与擦除动作；刻意<strong>用平面路径避障替代复杂机械抬升</strong>，以背面双轴磁吸驱动前部擦头并借空白走廊绕开保留字迹，大幅简化硬件结构并降低故障率。</p>
           </li>
           <li>
-            <span>AI 可控性边界</span>
-            <p>串联摄像头文字识别、大模型选段擦除与情绪分类，但<strong>不让大模型直接控制硬件表情</strong>，而是通过预设的“调皮 / 内敛”人格策略映射到 OLED 像素表情库，避免生成失控。</p>
+            <span>角色性格规则约束 AI 表情</span>
+            <p><strong>不让大模型直接控制硬件表情</strong>，而是用预设的角色性格规则（“调皮 / 内敛”）映射到 OLED 像素表情库，既软化“擦除文字”的冒犯感，又确保机器人行为可控稳定。</p>
           </li>
           <li>
-            <span>统一中控与安全</span>
-            <p>将原本分散的表情摄像头端与滑台运动端整合为统一 Web 中控台，支持模拟调试、设备独立解耦与人工确认边界，大幅提升实验与演示时的可控性。</p>
+            <span>统一中控与实验安全边界</span>
+            <p>将分散的视觉表情端与滑台运动端整合为统一 Web 中控台，支持模拟调试、设备解耦与人工确认边界，支撑高稳定性的现场对照实验与演示。</p>
           </li>
         </ol>
       </div>
@@ -146,12 +146,12 @@
     </figure>
 
     <section class="case-section content-shell" aria-labelledby="study-title">
-      <div class="section-rail"><span>03</span><p>对照实验与验证</p></div>
+      <div class="section-rail"><span>03</span><p>分析共创行为与实验验证</p></div>
       <div class="section-copy" data-reveal>
-        <p class="kicker">用最小成本先验证核心假设</p>
-        <h2 id="study-title">被看见的“机器人介入”，本身就是转化关键。</h2>
-        <p>在投入更复杂的全自动闭环调试前，团队先在清华大学开展 N=20 组间对照实验（实验组 n=11 亲眼目睹 Wipey 移动并擦除文字；对照组 n=9 面对<strong>完全相同的残缺文本结果</strong>但无机器人介入）。</p>
-        <p>结果显示，单纯的“残缺句子”虽能引起部分人兴趣，但并不稳定转化为参与（对照组 33.3%）；而见证 Wipey 的移动、擦除与表情后，参与者续写与玩梗二创比例跃升至 <strong>63.6%</strong>，并在“被鼓励续写/再诠释”单项上给出 <strong>4.18 / 5.0</strong> 的高评价。</p>
+        <p class="kicker">用最小成本对照实验验证核心产品假设</p>
+        <h2 id="study-title">被看见的“机器人擦除过程”，本身就是触发共创的关键。</h2>
+        <p>在投入更复杂的全自动部署前，团队在清华大学对比分析了 20 名参与者的续写与二创行为（实验组 n=11 亲眼看到 Wipey 移动并擦除部分文字；对照组 n=9 仅面对<strong>完全相同的最终残缺文本</strong>，无机器人介入）。</p>
+        <p>结果显示，单纯的残缺句子对照组参与率仅为 <strong>33.3%（3/9）</strong>，而看到擦除过程的实验组续写与二创参与率跃升至 <strong>63.6%（7/11）</strong>；两组主观启发度均分分别为 <strong>3.73 与 1.78</strong>（满分 5 分），继续回应意愿达 <strong>4.00 vs 2.56</strong>，直接验证了具身介入对异步共创的显著拉动。</p>
       </div>
     </section>
 
